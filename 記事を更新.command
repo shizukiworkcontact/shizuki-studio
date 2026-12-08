@@ -1,13 +1,17 @@
 #!/bin/bash
+set -e
 cd "$(dirname "$0")"
-/usr/bin/env python3 build.py
-STATUS=$?
-echo
-if [ $STATUS -eq 0 ]; then
-  echo "記事の更新が完了しました。"
-  echo "確認: articles/index.html をブラウザで開いてください。"
-else
-  echo "更新中にエラーが発生しました。上のメッセージを確認してください。"
+
+echo "記事を生成しています..."
+python3 build.py
+
+echo "GitHubへの反映を準備しています..."
+git add -- content/ templates/ articles/ images/ build.py index.html style.css .gitignore "記事を更新.command"
+
+if ! git diff --cached --quiet; then
+    git commit -m "Update website $(date '+%Y-%m-%d %H:%M')"
 fi
-echo
-read -n 1 -s -r -p "何かキーを押すと閉じます..."
+
+git push origin main
+
+echo "更新完了！Netlifyで自動公開されます。"

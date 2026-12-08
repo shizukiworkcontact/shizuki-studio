@@ -17,7 +17,22 @@
 <link href="../images/favicon.png" rel="icon" type="image/png"/>
 <link href="https://shizuki-studio.netlify.app/articles/" rel="canonical"/>
 <style>
-.series-intro, .series-resources { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; box-sizing: border-box; }
+/* Keep the hero, series headings and cards on the same content grid. */
+.articles-page .articles-hero { padding-bottom: 36px; }
+.articles-page .series-intro, .articles-page .series-resources,
+.articles-page .articles-list { width: 80%; max-width: 1100px; margin: 0 auto; padding: 0; box-sizing: border-box; }
+.articles-page .articles-hero { width: 80%; max-width: 1100px; margin: 0 auto; padding-left: 0; padding-right: 0; box-sizing: border-box; }
+.articles-page .series-intro { margin-bottom: 24px; }
+.articles-page .series-intro .articles-label { margin-bottom: 12px; }
+.articles-page .articles-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding-bottom: 36px; }
+.articles-page .articles-list .article-card { width: 100%; max-width: none; margin: 0; box-sizing: border-box; min-width: 0; }
+.articles-page .article-card h2 { overflow-wrap: anywhere; text-wrap: pretty; }
+.articles-page .series-resources { padding-bottom: 64px; }
+@media (max-width: 700px) {
+  .articles-page .articles-hero, .articles-page .series-intro, .articles-page .series-resources, .articles-page .articles-list { width: 88%; }
+  .articles-page .articles-list .article-card { padding: 24px 20px; }
+  .articles-page .articles-hero { padding-bottom: 28px; }
+}
 .series-intro h2, .series-resources h2 { font-size: clamp(1.25rem, 3vw, 1.75rem); margin: .5rem 0; }
 .series-intro p, .series-resources p { line-height: 1.8; }
 .series-resource-links { display: flex; flex-wrap: wrap; gap: 1rem; }
