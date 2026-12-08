@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>初心者向け｜Webサイトをスマホ対応する方法【その3：レスポンシブ編】 | shizuki-studio</title>
+<meta name="description" content="初心者向けにWebサイトをスマホ対応する方法を解説。CSSのメディアクエリを使って、パソコン向けに作ったポートフォリオサイトをレスポンシブ対応します。">
+<meta property="og:title" content="初心者向け｜Webサイトをスマホ対応する方法【その3：レスポンシブ編】 | shizuki-studio">
+<meta property="og:description" content="初心者向けにWebサイトをスマホ対応する方法を解説。CSSのメディアクエリを使って、パソコン向けに作ったポートフォリオサイトをレスポンシブ対応します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shizuki-studio.netlify.app/articles/responsive-website-howto.html">
+<meta property="og:image" content="https://shizuki-studio.netlify.app/images/ogp.png">
+<meta property="og:site_name" content="shizuki-studio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="canonical" href="https://shizuki-studio.netlify.app/articles/responsive-website-howto.html">
+</head>
+<body>
+<header class="header">
+<a class="logo" href="../index.html">
+<img alt="" class="logo-icon" src="../images/studio-icon.png"/>
+<div class="logo-text">
+<span class="logo-main">shizuki-studio</span>
+<span class="logo-sub">DIGITAL PRODUCT STUDIO</span>
+</div>
+</a>
+<nav class="nav">
+<a href="../index.html#products">Products</a>
+<a href="index.html">Articles</a>
+<a href="../index.html#about">About</a>
+<a class="nav-contact" href="../index.html#contact">Contact</a>
+</nav>
+</header>
+<main class="article-page"><article class="article">
+<header class="article-header">
+<div class="article-meta"><span>WEB</span><time datetime="2026-10-10">2026.10.10</time></div>
+<h1>初心者向け｜Webサイトをスマホ対応する方法【その3：レスポンシブ編】</h1>
+<p class="article-lead">HTMLとCSSで作ったサイトを、スマートフォンでも見やすくしていきます。今回はメディアクエリを追加してレスポンシブ対応します。</p>
+<div class="article-summary"><p class="article-summary-title">この記事でわかること</p><ul><li><a href="#responsive">レスポンシブ対応とは</a></li><li><a href="#viewport">1. HTMLの設定を確認する</a></li><li><a href="#before">2. 小さな画面で表示してみよう</a></li><li><a href="#media-query">3. メディアクエリを追加する</a></li><li><a href="#details">4. 追加したCSSの意味を確認する</a></li><li><a href="#check">5. Chromeでスマートフォン表示を確認する</a></li><li><a href="#trouble">6. うまく表示されないときは</a></li><li><a href="#summary">3つの記事でWebサイトが完成しました</a></li></ul></div>
+</header>
+<div class="article-body">
+<h2 id="responsive">レスポンシブ対応とは</h2>
+
+<p>レスポンシブ対応とは、パソコン・タブレット・スマートフォンなど、画面幅に合わせて見やすいレイアウトへ変化させることです。同じHTMLを使いながら、CSSで文字の大きさや余白、作品の並び方を調整します。</p>
+
+<p>今回は、<a href="css-website-howto.html">その2：CSS編</a>で作ったポートフォリオサイトを使います。</p>
+
+<div class="article-example"><p class="article-example-title">作品カードの並び方のイメージ</p><div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start"><div style="flex:2;min-width:150px"><p>パソコン：2列</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div style="background:#dceef4;padding:20px 8px;text-align:center">WORK 01</div><div style="background:#dceef4;padding:20px 8px;text-align:center">WORK 02</div></div></div><div style="flex:1;min-width:100px"><p>スマホ：1列</p><div style="display:grid;gap:8px"><div style="background:#dceef4;padding:20px 8px;text-align:center">WORK 01</div><div style="background:#dceef4;padding:20px 8px;text-align:center">WORK 02</div></div></div></div></div>
+
+<h2 id="viewport">1. HTMLの設定を確認する</h2>
+
+<p>まず、index.htmlのhead内に次の記述があることを確認します。HTML編で作成したファイルにはすでに入っているため、追加する必要はありません。</p>
+
+<pre><code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</code></pre>
+
+<p>この設定は、ページの表示領域を端末の画面幅に合わせ、初期の拡大率を1にするためのものです。</p>
+
+<h2 id="before">2. 小さな画面で表示してみよう</h2>
+
+<p>index.htmlをブラウザで開き、ウィンドウの横幅を小さくしてみましょう。HeaderのリンクやHeroの見出し、WORKのカードが窮屈になっていないか確認します。</p>
+
+<h2 id="media-query">3. メディアクエリを追加する</h2>
+
+<p>メディアクエリは、画面幅などの条件に応じてCSSを適用する仕組みです。</p>
+
+<pre><code class="language-css">@media (max-width: 700px) {
+  .hero h1 {
+    font-size: 38px;
+  }
+}</code></pre>
+
+<p>この例では、表示領域の幅が700 CSSピクセル以下の場合に見出しの文字サイズが38pxになります。700pxは今回のサイトに合わせた目安であり、すべてのサイトで同じ値を使う必要はありません。</p>
+
+<p>次のコードを、CSS編で完成させたstyle.cssの一番最後に追加します。上の短い例は説明用なので、別に追加しなくても大丈夫です。</p>
+
+<pre><code class="language-css">@media (max-width: 700px) {
+  .header {
+    padding: 22px 7%;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .nav {
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .nav a { font-size: 14px; }
+  .hero { min-height: 520px; padding: 70px 7%; }
+  .hero h1 { font-size: 38px; }
+  .hero-text br { display: none; }
+  .section { padding: 80px 7%; }
+  .section h2 { font-size: 30px; }
+  .works-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .work-card { padding: 20px; }
+  .footer { padding: 30px 7%; }
+}</code></pre>
+
+<h2 id="details">4. 追加したCSSの意味を確認する</h2>
+
+<h3>Header｜ロゴとリンクを縦に並べる</h3>
+
+<p>flex-direction: columnでロゴとナビゲーションを縦に並べます。flex-wrap: wrapを使うと、リンクが横幅に収まらない場合に折り返せます。</p>
+
+<h3>Hero｜文字と余白を調整する</h3>
+
+<p>見出しを52pxから38pxに変更し、左右の余白を10%から7%に減らします。hero-text内のbrを非表示にすることで、文章が画面幅に合わせて自然に折り返されます。</p>
+
+<h3>WORK｜作品カードを1列にする</h3>
+
+<p>CSS編ではgrid-template-columns: repeat(2, 1fr)で2列にしていました。minmax(0, 1fr)に変更すると、1列になり、列の最小幅も0に設定できます。長い文字列などがある場合は別途折り返しも確認しましょう。</p>
+
+<h3>Section・Footer｜余白を調整する</h3>
+
+<p>小さな画面では左右や上下の余白を調整し、本文を表示できる幅を確保します。</p>
+
+<h2 id="check">5. Chromeでスマートフォン表示を確認する</h2>
+
+<ol><li>style.cssを保存し、Chromeでindex.htmlを開いて再読み込みします。</li><li>ページ上で右クリックし、「検証」を選択します。</li><li>開発者ツールのスマートフォンとタブレットの形をしたアイコンをクリックします。MacではCommand＋Shift＋M、WindowsではCtrl＋Shift＋Mでも切り替えられます（開発者ツールにフォーカスがある状態）。</li><li>端末の選択欄でResponsiveを選び、幅を375pxや390pxなどに変更します。</li><li>700pxと701pxでも確認し、レイアウトが切り替わることを確かめます。</li></ol>
+
+<p>開発者ツールは表示を確認するためのシミュレーションです。公開後は実際のスマートフォンでも確認しましょう。</p>
+
+<div class="article-checklist"><p class="article-checklist-title">スマホ表示のチェックリスト</p><ul><li>不要な横スクロールがない</li><li>ロゴやナビゲーションが画面に収まる</li><li>見出しや本文が読みやすい</li><li>作品カードが1列になっている</li><li>リンクやボタンが押しやすい</li><li>パソコンの表示も崩れていない</li></ul></div>
+
+<h2 id="trouble">6. うまく表示されないときは</h2>
+
+<ul><li>style.cssを保存してページを再読み込みしたか確認する。</li><li>メディアクエリをCSSの最後に追加したか確認する。</li><li>波括弧の閉じ忘れやクラス名の間違いがないか確認する。</li><li>画像がはみ出す場合は、該当する画像にmax-width: 100%; height: auto;を設定する。</li><li>長いURLなどがはみ出す場合は、該当する要素にoverflow-wrap: anywhere;を設定する。</li></ul>
+
+<p>問題がある要素をひとつずつ確認して、原因に合わせて調整しましょう。</p>
+
+<h2 id="summary">3つの記事でWebサイトが完成しました</h2>
+
+<p>その1でHTML、その2でCSS、その3でレスポンシブ対応までできました。次は、公開前に文章・画像・リンクなどをまとめて確認します。</p>
+
+<p><a href="portfolio-site-checklist.html">ポートフォリオサイトを公開する前に確認したいチェックリスト</a></p>
+</div>
+<nav class="article-series" aria-label="ポートフォリオサイト制作シリーズ"><p class="article-series-label">ポートフォリオサイトを作る</p><div class="series-steps"><a class="series-step " href="portfolio-site-howto.html">全体像</a><a class="series-step " href="portfolio-site-content.html">内容・構成</a><a class="series-step " href="html-website-howto.html">HTML</a><a class="series-step " href="css-website-howto.html">CSS</a><a class="series-step is-current" href="responsive-website-howto.html">スマホ対応</a><a class="series-step " href="portfolio-site-checklist.html">公開前チェック</a><a class="series-step " href="website-publish-github-netlify.html">公開</a></div><div class="series-prev-next"><a href="css-website-howto.html">← 前の記事<br><strong>初心者向け｜CSSでWebサイトをデザインする方法【その2：CSS編】</strong></a><a href="portfolio-site-checklist.html">次の記事 →<br><strong>ポートフォリオサイトを公開する前に確認したいチェックリスト</strong></a></div></nav>
+<aside class="article-product">
+<div class="article-product-content">
+<p class="article-product-label">
+      PORTFOLIO TEMPLATE
+    </p>
+<h2>
+      すぐに使える<br/>
+      ポートフォリオテンプレート
+    </h2>
+<p>
+      shizuki-studioでは、HTMLとCSSを編集して使える
+      シンプルなポートフォリオサイトのテンプレートを販売しています。
+    </p>
+<a class="button" href="https://shizuki-studio.booth.pm/items/8751640" rel="noopener noreferrer" target="_blank">
+      商品を見る
+    </a>
+<p><a href="https://shizuki-studio.booth.pm/items/9321645">無料版テンプレートを試す</a></p></div>
+<div class="article-product-image">
+<img alt="shizuki-studio ポートフォリオテンプレート" src="../images/portfolio-template.png"/>
+</div>
+</aside>
+<div class="article-back"><a href="index.html">← Articlesへ戻る</a></div>
+</article></main>
+<footer class="footer">
+<div class="footer-brand">
+<img alt="" class="footer-logo-icon" src="../images/studio-icon.png"/>
+<div class="footer-logo-text">
+<span class="footer-logo-main">shizuki-studio</span>
+<span class="footer-logo-sub">DIGITAL PRODUCT STUDIO</span>
+</div>
+</div>
+<p class="copyright">© 2026 shizuki-studio</p>
+</footer>
+<script>
+(() => {
+ const isLocal = window.location.protocol === "file:";
+ const isDraft = false;
+ const publishDate = new Date("2026-10-10T09:00:00+09:00");
+ if (!isLocal && (isDraft || new Date() < publishDate)) {
+   document.body.innerHTML = `<main style="min-height:100vh;display:grid;place-items:center;padding:40px;text-align:center;font-family:sans-serif"><div><p style="margin-bottom:16px;font-size:13px;letter-spacing:.12em;color:#8aaebe">COMING SOON</p><h1 style="margin-bottom:20px;color:#596775">この記事はまだ公開されていません。</h1><p style="margin-bottom:30px;color:rgba(89,103,117,.68)">公開予定：2026.10.10</p><p><a href="index.html" style="color:#8aaebe;text-decoration:none">Articlesへ戻る →</a></p></div></main>`;
+ }
+})();
+</script>
+</body>
+</html>

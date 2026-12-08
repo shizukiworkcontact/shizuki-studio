@@ -1,239 +1,118 @@
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>初心者向け｜CSSでWebサイトをデザインする方法【その2：CSS編】 | shizuki-studio</title>
-
-<meta
-  name="description"
-  content="初心者向けに、HTMLで作ったWebサイトをCSSでデザインする方法を解説します。文字や色、余白、レイアウト、レスポンシブ対応まで、ポートフォリオサイトを作りながら紹介します。"
->
-
-<meta
-  property="og:title"
-  content="初心者向け｜CSSでWebサイトをデザインする方法【その2：CSS編】 | shizuki-studio"
->
-
-<meta
-  property="og:description"
-  content="HTMLで作ったポートフォリオサイトにCSSを追加し、文字や色、余白、レイアウトを整える方法を初心者向けに紹介します。"
->
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>初心者向け｜CSSでWebサイトをデザインする方法【その2：CSS編】 | shizuki-studio</title>
+<meta name="description" content="初心者向けに、HTMLで作ったWebサイトをCSSでデザインする方法を解説します。文字や色、余白、レイアウトを整えながら、ポートフォリオサイトを作りながら紹介します。">
+<meta property="og:title" content="初心者向け｜CSSでWebサイトをデザインする方法【その2：CSS編】 | shizuki-studio">
+<meta property="og:description" content="HTMLで作ったポートフォリオサイトにCSSを追加し、文字や色、余白、レイアウトを整える方法を初心者向けに紹介します。">
 <meta property="og:type" content="article">
-
-<meta
-  property="og:url"
-  content="https://shizuki-studio.netlify.app/articles/css-website-howto.html"
->
-
-<meta
-  property="og:image"
-  content="https://shizuki-studio.netlify.app/images/ogp.png"
->
-
+<meta property="og:url" content="https://shizuki-studio.netlify.app/articles/css-website-howto.html">
+<meta property="og:image" content="https://shizuki-studio.netlify.app/images/ogp.png">
 <meta property="og:site_name" content="shizuki-studio">
-
 <meta name="twitter:card" content="summary_large_image">
-
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" type="image/png" href="../images/favicon.png">
-
-<link
-  rel="canonical"
-  href="https://shizuki-studio.netlify.app/articles/css-website-howto.html"
->
+<link rel="canonical" href="https://shizuki-studio.netlify.app/articles/css-website-howto.html">
 </head>
-
 <body>
-
-  <!-- HEADER -->
-  <header class="header">
-
-    <a href="../index.html" class="logo">
-      <img src="../images/studio-icon.png" alt="" class="logo-icon">
-
-      <div class="logo-text">
-        <span class="logo-main">shizuki-studio</span>
-        <span class="logo-sub">DIGITAL PRODUCT STUDIO</span>
-      </div>
-    </a>
-
-    <nav class="nav">
-      <a href="../index.html#products">Products</a>
-      <a href="index.html">Articles</a>
-      <a href="../index.html#about">About</a>
-      <a href="../index.html#contact" class="nav-contact">Contact</a>
-    </nav>
-
-  </header>
-
-
-  <!-- ARTICLE -->
-  <main class="article-page">
-
-    <article class="article">
-
-      <!-- 記事ヘッダー -->
-      <header class="article-header">
-
-  <div class="article-meta">
-    <span>WEB</span>
-    <time datetime="2026-10-03">2026.10.03</time>
-  </div>
-
-  <h1>
-  初心者向け｜CSSで<br>
-  Webサイトをデザインする方法
-</h1>
-
-  <p class="article-lead">
-  HTMLでWebページの内容を作ったら、
+<header class="header">
+<a class="logo" href="../index.html">
+<img alt="" class="logo-icon" src="../images/studio-icon.png"/>
+<div class="logo-text">
+<span class="logo-main">shizuki-studio</span>
+<span class="logo-sub">DIGITAL PRODUCT STUDIO</span>
+</div>
+</a>
+<nav class="nav">
+<a href="../index.html#products">Products</a>
+<a href="index.html">Articles</a>
+<a href="../index.html#about">About</a>
+<a class="nav-contact" href="../index.html#contact">Contact</a>
+</nav>
+</header>
+<main class="article-page"><article class="article">
+<header class="article-header">
+<div class="article-meta"><span>WEB</span><time datetime="2026-10-03">2026.10.03</time></div>
+<h1>初心者向け｜CSSで<br/>
+  Webサイトをデザインする方法<br/>
+  【その2：CSS編】</h1>
+<p class="article-lead">HTMLでWebページの内容を作ったら、
   次はCSSを使ってサイトのデザインを整えていきます。
   この記事では、その1で作成したポートフォリオサイトにCSSを追加して、
   文字の大きさや色、余白、レイアウトを調整しながら、
-  Webサイトのデザインを完成させていきます。
-</p>
-
-  <div class="article-summary">
-
-  <p class="article-summary-title">
-    この記事でできること
-  </p>
-
-  <ul>
-    <li>CSSでWebサイトのデザインを整える</li>
-    <li>HeaderやHeroのレイアウトを作る</li>
-    <li>Worksをカード形式で表示する</li>
-    <li>AboutやContactのデザインを整える</li>
-    <li>スマートフォンでも見やすいサイトにする</li>
-  </ul>
-
-</div>
-
+  Webサイトのデザインを完成させていきます。</p>
+<div class="article-summary"><p class="article-summary-title">この記事でできること</p><ul><li><a href="#sample-site">この記事で作るWebサイト</a></li><li><a href="#before-css">CSSを書く前に</a></li><li><a href="#write-css">1. CSSでWebサイトをデザインする</a></li><li><a href="#complete-css">2. 完成版のCSS</a></li><li><a href="#final-check">3. ブラウザで確認する</a></li><li><a href="#summary">まとめ・次のステップ</a></li><li><a href="#portfolio-template">自分で作るのが難しいときは</a></li></ul></div>
 </header>
+<div class="article-body">
+<h2 id="sample-site">この記事で作るWebサイト</h2>
 
+<p>今回は、HTMLとCSSを使って、 シンプルな1ページのポートフォリオサイトを作ります。</p>
 
-      <!-- 記事本文 -->
-      <div class="article-body">
+<p>制作した作品を紹介する「Works」、 自分について紹介する「About」、 連絡先を掲載する「Contact」を用意して、 個人で活動する人が自分の作品や活動をまとめられるサイトにしていきます。</p>
 
-  <h2 id="sample-site">この記事で作るWebサイト</h2>
-
-  <p>
-    今回は、HTMLとCSSを使って、
-    シンプルな1ページのポートフォリオサイトを作ります。
-  </p>
-
-  <p>
-    制作した作品を紹介する「Works」、
-    自分について紹介する「About」、
-    連絡先を掲載する「Contact」を用意して、
-    個人で活動する人が自分の作品や活動をまとめられるサイトにしていきます。
-  </p>
 <div class="article-screenshot">
-  <img
-    src="../images/sample-portfolio.png"
-    alt="HTMLとCSSで作るポートフォリオサイトの完成イメージ"
-  >
-  <p class="article-image-caption">
+<img alt="HTMLとCSSで作るポートフォリオサイトの完成イメージ" src="../images/sample-portfolio.png"/>
+<p class="article-image-caption">
     今回作成するポートフォリオサイト
   </p>
 </div>
-  <p>
-    サイトの構成は、次のようになります。
-  </p>
 
-  <div class="article-example">
+<p>サイトの構成は、次のようになります。</p>
 
-    <p class="article-example-title">
+<div class="article-example">
+<p class="article-example-title">
       今回作るポートフォリオサイト
     </p>
+<div class="article-example-flow">
+<span>TOP</span>
+<span>↓</span>
+<span>WORKS</span>
+<span>↓</span>
+<span>ABOUT</span>
+<span>↓</span>
+<span>CONTACT</span>
+</div>
+</div>
 
-    <div class="article-example-flow">
-      <span>TOP</span>
-      <span>↓</span>
-      <span>WORKS</span>
-      <span>↓</span>
-      <span>ABOUT</span>
-      <span>↓</span>
-      <span>CONTACT</span>
-    </div>
+<p>最初に作品を掲載するWorksを配置することで、 サイトを訪れた人に「何を作っている人なのか」を伝え、 そのあとにAboutで制作者について知ってもらえる構成にしています。</p>
 
-  </div>
+<p>初めてサイトを訪れた人は、 まだ自分自身について詳しく知っているとは限りません。 そこで最初に作品や実績を見せることで、 「何を作っている人なのか」「どんな活動をしているのか」を すぐに伝えやすくなります。</p>
 
-  <p>
-    最初に作品を掲載するWorksを配置することで、
-    サイトを訪れた人に「何を作っている人なのか」を伝え、
-    そのあとにAboutで制作者について知ってもらえる構成にしています。
-  </p>
+<p>作品や活動に興味を持ってもらえたら、 そのあとにプロフィールを見てもらうことで、 制作者自身についても知ってもらうことができます。</p>
 
-<p>
-  初めてサイトを訪れた人は、
-  まだ自分自身について詳しく知っているとは限りません。
-  そこで最初に作品や実績を見せることで、
-  「何を作っている人なのか」「どんな活動をしているのか」を
-  すぐに伝えやすくなります。
-</p>
+<p>ただし、最適な順番はポートフォリオの目的によって変わります。 自分自身の経歴や専門性が重要な仕事であれば、 プロフィールを早い段階に置く方法もあります。 「サイトを訪れた人に、まず何を知ってほしいか」を考えて 順番を決めるのがおすすめです。</p>
 
-<p>
-  作品や活動に興味を持ってもらえたら、
-  そのあとにプロフィールを見てもらうことで、
-  制作者自身についても知ってもらうことができます。
-</p>
-
-<p>
-  ただし、最適な順番はポートフォリオの目的によって変わります。
-  自分自身の経歴や専門性が重要な仕事であれば、
-  プロフィールを早い段階に置く方法もあります。
-  「サイトを訪れた人に、まず何を知ってほしいか」を考えて
-  順番を決めるのがおすすめです。
-</p>
-
-<p>
-  作品数や情報量が増えてきたら、
-  WorksやProfileなどを別ページに分けても構いません。
-  まずは今ある情報をわかりやすく見せることを優先して、
-  必要になったときにページを増やしていきましょう。
-</p>
+<p>作品数や情報量が増えてきたら、 WorksやProfileなどを別ページに分けても構いません。 まずは今ある情報をわかりやすく見せることを優先して、 必要になったときにページを増やしていきましょう。</p>
 
 <h2 id="before-css">CSSを書く前に</h2>
 
-<p>
-  この記事では、「その1：HTML編」で作成したポートフォリオサイトに
-  CSSを追加して、デザインを整えていきます。
-</p>
+<p>この記事では、「その1：HTML編」で作成したポートフォリオサイトに CSSを追加して、デザインを整えていきます。</p>
 
-<p>
-  まだHTMLを作成していない場合は、
-  先に<a href="html-css-website-howto.html">「その1：HTML編」</a>を参考に
-  HTMLを完成させてください。
-</p>
+<p>まだHTMLを作成していない場合は、 先に<a href="html-website-howto.html">「その1：HTML編」</a>を参考に HTMLを完成させてください。</p>
 
-<p>
-  HTML編で作成した「sample-portfolio」フォルダをVS Codeで開き、
-  「style.css」を編集していきます。
-</p>
+<p>HTML編で作成した「sample-portfolio」フォルダをVS Codeで開き、 「style.css」を編集していきます。</p>
 
 <h2 id="write-css">1. CSSでWebサイトをデザインする</h2>
 
-<p>
-  HTMLでページの内容ができたら、
-  次は「style.css」を使ってWebサイトの見た目を整えていきます。
-</p>
+<p>CSSは「どの要素に」「どんな見た目を適用するか」を指定する言語です。例えば次のコードは、すべての見出し h1 の文字サイズを変更します。</p>
 
-<p>
-  CSSでは、文字の大きさや色、余白、背景、
-  レイアウトなどを設定することができます。
-</p>
+<pre><code class="language-css">h1 {
+  font-size: 32px;
+}</code></pre>
 
-<p>
-  VS Codeで「style.css」を開いて、
-  まずはページ全体の基本設定を書いてみましょう。
-</p>
+<p>h1 がセレクター、font-size がプロパティ、32px が値です。クラス名を指定するときは .hero のように先頭にピリオドを付けます。HTML編で設定した class と対応させて書いていきましょう。</p>
 
-<pre><code>* {
+<p>HTMLの head にある <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> がCSSを読み込む設定です。index.html と style.css は同じフォルダに置いてください。</p>
+
+<p>HTMLでページの内容ができたら、 次は「style.css」を使ってWebサイトの見た目を整えていきます。</p>
+
+<p>CSSでは、文字の大きさや色、余白、背景、 レイアウトなどを設定することができます。</p>
+
+<p>VS Codeで「style.css」を開いて、 まずはページ全体の基本設定を書いてみましょう。</p>
+
+<pre><code class="language-css">* {
   box-sizing: border-box;
 }
 
@@ -252,39 +131,21 @@ a {
   color: inherit;
 }</code></pre>
 
-<p>
-  「body」では、ページ全体の文字色や背景色、
-  使用するフォントなどを設定しています。
-</p>
+<p>「body」では、ページ全体の文字色や背景色、 使用するフォントなどを設定しています。</p>
 
-<p>
-  また「margin: 0;」を指定することで、
-  ブラウザに最初から設定されているページ外側の余白をなくしています。
-</p>
+<p>また「margin: 0;」を指定することで、 ブラウザに最初から設定されているページ外側の余白をなくしています。</p>
 
-<p>
-  「box-sizing: border-box;」は、
-  要素の幅や高さを扱いやすくするための設定です。
-  今回はすべての要素に適用しています。
-</p>
+<p>「box-sizing: border-box;」は、 要素の幅や高さを扱いやすくするための設定です。 今回はすべての要素に適用しています。</p>
 
-<p>
-  「scroll-behavior: smooth;」を設定すると、
-  HeaderのWorksやAboutなどをクリックしたときに、
-  ページ内をなめらかに移動できるようになります。
-</p>
+<p>「scroll-behavior: smooth;」を設定すると、 HeaderのWorksやAboutなどをクリックしたときに、 ページ内をなめらかに移動できるようになります。</p>
 
 <h3>Headerを整える</h3>
 
-<p>
-  次に、ページ上部のHeaderを整えます。
-</p>
+<p>次に、ページ上部のHeaderを整えます。</p>
 
-<p>
-  「style.css」に次のコードを追加してください。
-</p>
+<p>「style.css」に次のコードを追加してください。</p>
 
-<pre><code>.header {
+<pre><code class="language-css">.header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -307,32 +168,19 @@ a {
   text-decoration: none;
 }</code></pre>
 
-<p>
-  「display: flex;」を使うと、
-  要素を横並びに配置することができます。
-</p>
+<p>「display: flex;」を使うと、 要素を横並びに配置することができます。</p>
 
-<p>
-  Headerでは「justify-content: space-between;」を使って、
-  左側にサイト名、右側にナビゲーションが配置されるようにしています。
-</p>
+<p>Headerでは「justify-content: space-between;」を使って、 左側にサイト名、右側にナビゲーションが配置されるようにしています。</p>
 
-<p>
-  「gap」では、Works・About・Contactの間隔を調整しています。
-</p>
+<p>「gap」では、Works・About・Contactの間隔を調整しています。</p>
 
 <h3>Heroを整える</h3>
 
-<p>
-  次に、ページを開いたときに最初に表示される
-  Heroのデザインを整えます。
-</p>
+<p>次に、ページを開いたときに最初に表示される Heroのデザインを整えます。</p>
 
-<p>
-  「style.css」に次のコードを追加してください。
-</p>
+<p>「style.css」に次のコードを追加してください。</p>
 
-<pre><code>.hero {
+<pre><code class="language-css">.hero {
   min-height: 620px;
   display: flex;
   flex-direction: column;
@@ -377,41 +225,21 @@ a {
   background: #d9edf4;
 }</code></pre>
 
-<p>
-  Heroには「min-height」を設定して高さを確保し、
-  「display: flex;」と「justify-content: center;」を使って
-  内容が縦方向の中央付近に配置されるようにしています。
-</p>
+<p>Heroには「min-height」を設定して高さを確保し、 「display: flex;」と「justify-content: center;」を使って 内容が縦方向の中央付近に配置されるようにしています。</p>
 
-<p>
-  「padding」ではHeroの内側に余白を作り、
-  「background」では背景色を設定しています。
-</p>
+<p>「padding」ではHeroの内側に余白を作り、 「background」では背景色を設定しています。</p>
 
-<p>
-  見出しには文字サイズや行間を設定し、
-  「button」ではリンクに余白や枠線を付けることで
-  ボタンのようなデザインにしています。
-</p>
+<p>見出しには文字サイズや行間を設定し、 「button」ではリンクに余白や枠線を付けることで ボタンのようなデザインにしています。</p>
 
-<p>
-  また「:hover」を使うと、
-  マウスカーソルをボタンに重ねたときのデザインを変更できます。
-  今回は背景色が少し濃くなるようにしています。
-</p>
+<p>また「:hover」を使うと、 マウスカーソルをボタンに重ねたときのデザインを変更できます。 今回は背景色が少し濃くなるようにしています。</p>
 
 <h3>SectionとWorksを整える</h3>
 
-<p>
-  次に、WorksやAbout、Contactで共通して使用する
-  Sectionの余白や見出しを整えます。
-</p>
+<p>次に、WorksやAbout、Contactで共通して使用する Sectionの余白や見出しを整えます。</p>
 
-<p>
-  「style.css」に次のコードを追加してください。
-</p>
+<p>「style.css」に次のコードを追加してください。</p>
 
-<pre><code>.section {
+<pre><code class="language-css">.section {
   padding: 100px 10%;
 }
 
@@ -425,17 +253,11 @@ a {
   line-height: 2;
 }</code></pre>
 
-<p>
-  「section」には上下左右の余白を設定し、
-  各エリアの内容が詰まりすぎないようにしています。
-</p>
+<p>「section」には上下左右の余白を設定し、 各エリアの内容が詰まりすぎないようにしています。</p>
 
-<p>
-  続いて、Worksにある2つの作品を
-  カードとして並べて表示します。
-</p>
+<p>続いて、Worksにある2つの作品を カードとして並べて表示します。</p>
 
-<pre><code>.works-grid {
+<pre><code class="language-css">.works-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 30px;
@@ -472,33 +294,19 @@ a {
   line-height: 1.8;
 }</code></pre>
 
-<p>
-  「display: grid;」を使うと、
-  複数の要素を行や列に並べることができます。
-</p>
+<p>「display: grid;」を使うと、 複数の要素を行や列に並べることができます。</p>
 
-<p>
-  今回は「grid-template-columns: repeat(2, 1fr);」を指定して、
-  2つの作品カードが同じ幅で横に並ぶようにしています。
-  「gap」では、カード同士の間隔を設定しています。
-</p>
+<p>今回は「grid-template-columns: repeat(2, 1fr);」を指定して、 2つの作品カードが同じ幅で横に並ぶようにしています。 「gap」では、カード同士の間隔を設定しています。</p>
 
-<p>
-  「work-image」は、今回は作品画像の代わりになるエリアです。
-  「aspect-ratio」を使って横と縦の比率を指定しています。
-</p>
+<p>「work-image」は、今回は作品画像の代わりになるエリアです。 「aspect-ratio」を使って横と縦の比率を指定しています。</p>
 
 <h3>About・Contact・Footerを整える</h3>
 
-<p>
-  最後に、About、Contact、Footerのデザインを整えます。
-</p>
+<p>最後に、About、Contact、Footerのデザインを整えます。</p>
 
-<p>
-  「style.css」に次のコードを追加してください。
-</p>
+<p>「style.css」に次のコードを追加してください。</p>
 
-<pre><code>.about {
+<pre><code class="language-css">.about {
   background: #eef6f8;
 }
 
@@ -531,327 +339,273 @@ a {
   font-size: 12px;
 }</code></pre>
 
-<p>
-  Aboutでは背景色を変更して、
-  Worksとの区切りがわかりやすくなるようにしています。
-</p>
+<p>Aboutでは背景色を変更して、 Worksとの区切りがわかりやすくなるようにしています。</p>
 
-<p>
-  「max-width」を設定すると文章が横に広がりすぎないため、
-  画面が大きい場合でも読みやすい幅に保つことができます。
-</p>
+<p>「max-width」を設定すると文章が横に広がりすぎないため、 画面が大きい場合でも読みやすい幅に保つことができます。</p>
 
-<p>
-  Contactでは「text-align: center;」を使って、
-  見出しや文章を中央に配置しています。
-</p>
+<p>Contactでは「text-align: center;」を使って、 見出しや文章を中央に配置しています。</p>
 
-<p>
-  Footerはページの一番下に細い線を入れ、
-  著作権表記が中央に表示されるシンプルなデザインにしています。
-</p>
+<p>Footerはページの一番下に細い線を入れ、 著作権表記が中央に表示されるシンプルなデザインにしています。</p>
 
 <div class="article-screenshot">
-  <img
-    src="../images/sample-portfolio.png"
-    alt="CSSでデザインを整えたポートフォリオサイト"
-  >
-  <p class="article-image-caption">
+<img alt="CSSでデザインを整えたポートフォリオサイト" src="../images/sample-portfolio.png"/>
+<p class="article-image-caption">
     CSSを追加したポートフォリオサイト
   </p>
 </div>
 
-<p>
-  HTMLだけの状態と比べると、
-  文字の大きさや色、余白、背景、カードの配置などが整い、
-  Webサイトらしいデザインになりました。
-</p>
+<p>HTMLだけの状態と比べると、 文字の大きさや色、余白、背景、カードの配置などが整い、 Webサイトらしいデザインになりました。</p>
 
-<p>
-  このように、HTMLでページの内容や構造を作り、
-  CSSでその見た目を整えることでWebサイトを作ることができます。
-</p>
+<p>このように、HTMLでページの内容や構造を作り、 CSSでその見た目を整えることでWebサイトを作ることができます。</p>
 
-<h2 id="responsive">2. スマートフォンでも見やすくする</h2>
+<h2 id="complete-css">2. 完成版のCSS</h2>
 
-<p>
-  PC版のデザインができたら、
-  次はスマートフォンでも見やすくなるように調整します。
-</p>
+<p>ここまでのコードをひとつにまとめました。途中で入力場所がわからなくなった場合は、style.css の内容を以下のコードに置き換えてください。すでに書いたコードの末尾に重ねて追加する必要はありません。</p>
 
-<p>
-  今回作ったサイトは、現在のCSSだけでも
-  画面幅に合わせてある程度レイアウトが変化します。
-  ただし、スマートフォンのような小さな画面では、
-  文字サイズや余白、作品カードの並びなどを調整すると、
-  さらに見やすくなります。
-</p>
+<pre><code class="language-css">* {
+  box-sizing: border-box;
+}
 
-<h3>メディアクエリを追加する</h3>
+html {
+  scroll-behavior: smooth;
+}
 
-<p>
-  CSSでは「メディアクエリ」を使うことで、
-  画面の幅に応じて別のデザインを適用することができます。
-</p>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #4f5d66;
+  background: #f8fbfc;
+}
 
-<p>
-  「style.css」の一番下に、次のコードを追加してください。
-</p>
+a {
+  color: inherit;
+}
 
-<pre><code>@media (max-width: 700px) {
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 10%;
+}
 
-  .header {
-    padding: 22px 7%;
-  }
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  text-decoration: none;
+}
 
-  .nav {
-    gap: 18px;
-  }
+.nav {
+  display: flex;
+  gap: 30px;
+}
 
-  .nav a {
-    font-size: 12px;
-  }
+.nav a {
+  font-size: 14px;
+  text-decoration: none;
+}
 
-  .hero {
-    min-height: 520px;
-    padding: 70px 7%;
-  }
+.hero {
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 10%;
+  background: #eaf5f9;
+}
 
-  .hero h1 {
-    font-size: 38px;
-  }
+.hero-label,
+.section-label {
+  margin: 0 0 24px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .16em;
+  color: #82aebe;
+}
 
-  .hero-text br {
-    display: none;
-  }
+.hero h1 {
+  margin: 0;
+  font-size: 52px;
+  line-height: 1.4;
+}
 
-  .section {
-    padding: 80px 7%;
-  }
+.hero-text {
+  margin: 28px 0 0;
+  font-size: 16px;
+  line-height: 2;
+}
 
-  .section h2 {
-    font-size: 30px;
-  }
+.button {
+  width: fit-content;
+  display: inline-block;
+  margin-top: 32px;
+  padding: 14px 24px;
+  border: 1px solid #9bc2d0;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: .2s;
+}
 
-  .works-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
+.button:hover {
+  background: #d9edf4;
+}
 
-  .work-card {
-    padding: 20px;
-  }
+.section {
+  padding: 100px 10%;
+}
 
+.section h2 {
+  margin: 0;
+  font-size: 36px;
+}
+
+.section-text {
+  margin: 20px 0 0;
+  line-height: 2;
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.work-card {
+  padding: 24px;
+  border: 1px solid #d7e4e9;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.work-image {
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #dceef4;
+  color: #82aebe;
+  font-size: 13px;
+  letter-spacing: .12em;
+}
+
+.work-card h3 {
+  margin: 24px 0 12px;
+  font-size: 20px;
+}
+
+.work-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.about {
+  background: #eef6f8;
+}
+
+.about-text {
+  max-width: 650px;
+  margin: 24px 0 0;
+  line-height: 2;
+}
+
+.contact {
+  text-align: center;
+}
+
+.contact .section-label {
+  text-align: center;
+}
+
+.contact .button {
+  margin-top: 32px;
+}
+
+.footer {
+  padding: 35px 10%;
+  text-align: center;
+  border-top: 1px solid #d7e4e9;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 12px;
 }</code></pre>
 
-<p>
-  「@media (max-width: 700px)」の中に書いたCSSは、
-  画面幅が700px以下になったときに適用されます。
-</p>
+<h2 id="final-check">3. ブラウザで確認する</h2>
 
-<p>
-  今回は、Heroの見出しを少し小さくしたり、
-  ページ左右の余白を調整したりしています。
-</p>
+<p>style.css を保存し、index.html をブラウザで開き直すか、ページを再読み込みします。背景色や文字サイズ、作品カードの並びが変わっているか確認しましょう。</p>
 
-<p>
-  また、PCでは横に2つ並べていたWorksのカードを
-  「grid-template-columns: 1fr;」に変更することで、
-  スマートフォンでは1列に表示されるようにしています。
-</p>
+<div class="article-checklist"><p class="article-checklist-title">CSSが反映されないとき</p><ul><li>style.css を保存したか</li><li>index.html と style.css が同じフォルダにあるか</li><li>link タグの href とファイル名が一致しているか</li><li>クラス名のスペルやピリオド、波括弧が正しいか</li></ul></div>
 
-<h2 id="final-check">3. ブラウザで最終確認する</h2>
+<p>色を変更するなら background や color、余白を変更するなら padding や margin の値を少しずつ変えてみましょう。padding は要素の内側、margin は外側の余白です。</p>
 
-<p>
-  HTMLとCSSが完成したら、
-  最後にブラウザでサイト全体を確認しましょう。
-</p>
+<h2 id="summary">まとめ・次のステップ</h2>
 
-<p>
-  見た目だけでなく、リンクやボタンが正しく動くか、
-  パソコンとスマートフォンの両方で問題なく表示されるかも確認します。
-</p>
+<p>今回はHTMLで作ったページにCSSを追加し、パソコン向けのデザインを整えました。小さな画面での表示は次の記事で調整します。</p>
 
-<div class="article-checklist">
+<p><a href="responsive-website-howto.html">初心者向け｜Webサイトをスマホ対応する方法【その3：レスポンシブ編】</a></p>
 
-  <p class="article-checklist-title">
-    最後に確認したいこと
-  </p>
-
-  <ul>
-    <li>文字や画像が画面からはみ出していない</li>
-    <li>Works・About・Contactへのリンクが正しく動く</li>
-    <li>Mailボタンからメールを作成できる</li>
-    <li>作品カードが正しく表示されている</li>
-    <li>パソコンとスマートフォンの両方で見やすく表示される</li>
-  </ul>
-
-</div>
-
-<p>
-  気になるところがあれば、
-  VS CodeでHTMLやCSSを編集して、もう一度ブラウザで確認します。
-  「編集する → 保存する → ブラウザで確認する」を繰り返しながら、
-  サイトを整えていきましょう。
-</p>
-
-<h2 id="publish">4. 完成したWebサイトを公開するには？</h2>
-
-  <p>
-  ここまでで、HTML編で作成したWebサイトにCSSを追加し、
-  ポートフォリオサイトのデザインが完成しました。
-</p>
-
-<p>
-  現在は自分のパソコンの中にあるため、
-  URLを使ってほかの人に見てもらうには、
-  Web上にサイトを公開する必要があります。
-</p>
-
-<p>
-  HTMLとCSSで作ったサイトを公開する方法はいくつかありますが、
-  GitHubにサイトのファイルを保存し、
-  Netlifyと連携して無料で公開する方法もあります。
-</p>
-
-<p>
-  GitHubやNetlifyを使った公開方法については、
-  別の記事で詳しく紹介する予定です。
-</p>
-
-<h2 id="summary">まとめ</h2>
-
-<p>
-  今回は、その1で作成したHTMLにCSSを追加して、
-  ポートフォリオサイトのデザインを整えました。
-</p>
-
-<p>
-  CSSを使うことで、文字の大きさや色、余白、背景、
-  レイアウトなどを自由に調整することができます。
-</p>
-
-<p>
-  また、メディアクエリを使えば、
-  パソコンだけでなくスマートフォンでも
-  見やすいWebサイトにすることができます。
-</p>
-
-<p>
-  最初からすべてのCSSを覚える必要はありません。
-  実際にコードを書いて表示を確認しながら、
-  色や余白などを少しずつ変更してみてください。
-</p>
-        
 <h2 id="portfolio-template">自分で作るのが難しいときは</h2>
 
-<p>
-  ポートフォリオサイトは自分で作ることもできますが、
-  HTMLやCSSを一から書いたり、デザインやページ構成を考えたりするには
-  ある程度の時間が必要です。
-</p>
+<p>ポートフォリオサイトは自分で作ることもできますが、 HTMLやCSSを一から書いたり、デザインやページ構成を考えたりするには ある程度の時間が必要です。</p>
 
-<p>
-  「自分のサイトはほしいけれど、どこから作ればいいかわからない」
-  「デザインを一から考えるのが難しい」という場合は、
-  ポートフォリオ用のテンプレートを使う方法もあります。
-</p>
+<p>「自分のサイトはほしいけれど、どこから作ればいいかわからない」 「デザインを一から考えるのが難しい」という場合は、 ポートフォリオ用のテンプレートを使う方法もあります。</p>
 
-<p>
-  テンプレートを使えば、あらかじめ用意されたページをもとに、
-  プロフィールや作品、文章、画像などを自分の内容に変更しながら
-  サイトを作ることができます。
-</p>
+<p>テンプレートを使えば、あらかじめ用意されたページをもとに、 プロフィールや作品、文章、画像などを自分の内容に変更しながら サイトを作ることができます。</p>
 
 <h3>テンプレートを使って、自分のサイトを作る</h3>
 
-<p>
-  shizuki-studioでは、
-  HTMLとCSSで作られたポートフォリオサイトのテンプレートを
-  用意しています。
-</p>
+<p>shizuki-studioでは、 HTMLとCSSで作られたポートフォリオサイトのテンプレートを 用意しています。</p>
 
-<p>
-  ファイルの編集方法からWeb上に公開するまでの手順をまとめた
-  説明書も付属しているため、
-  初めて自分のWebサイトを作る方にも使っていただけます。
-</p>
+<p>ファイルの編集方法からWeb上に公開するまでの手順をまとめた 説明書も付属しているため、 初めて自分のWebサイトを作る方にも使っていただけます。</p>
 
-<p>
-  自分の活動をまとめる場所がほしいと思ったら、
-  まずは小さなサイトから作ってみてください。
-  作品や活動と一緒に少しずつ更新していけば、
-  自分らしいポートフォリオサイトに育てていくことができます。
-</p>
-
-      </div>
-
-
-      <!-- 商品導線 -->
-      <aside class="article-product">
-
-  <div class="article-product-content">
-
-    <p class="article-product-label">
+<p>自分の活動をまとめる場所がほしいと思ったら、 まずは小さなサイトから作ってみてください。 作品や活動と一緒に少しずつ更新していけば、 自分らしいポートフォリオサイトに育てていくことができます。</p>
+</div>
+<nav class="article-series" aria-label="ポートフォリオサイト制作シリーズ"><p class="article-series-label">ポートフォリオサイトを作る</p><div class="series-steps"><a class="series-step " href="portfolio-site-howto.html">全体像</a><a class="series-step " href="portfolio-site-content.html">内容・構成</a><a class="series-step " href="html-website-howto.html">HTML</a><a class="series-step is-current" href="css-website-howto.html">CSS</a><a class="series-step " href="responsive-website-howto.html">スマホ対応</a><a class="series-step " href="portfolio-site-checklist.html">公開前チェック</a><a class="series-step " href="website-publish-github-netlify.html">公開</a></div><div class="series-prev-next"><a href="html-website-howto.html">← 前の記事<br><strong>初心者向け｜HTMLでWebサイトを作る方法【その1：HTML編】</strong></a><a href="responsive-website-howto.html">次の記事 →<br><strong>初心者向け｜Webサイトをスマホ対応する方法【その3：レスポンシブ編】</strong></a></div></nav>
+<aside class="article-product">
+<div class="article-product-content">
+<p class="article-product-label">
       PORTFOLIO TEMPLATE
     </p>
-
-    <h2>
-      すぐに使える<br>
+<h2>
+      すぐに使える<br/>
       ポートフォリオテンプレート
     </h2>
-
-    <p>
+<p>
       shizuki-studioでは、HTMLとCSSを編集して使える
       シンプルなポートフォリオサイトのテンプレートを販売しています。
     </p>
-
-    <a
-      href="https://shizuki-studio.booth.pm/items/8751640"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="button"
-    >
+<a class="button" href="https://shizuki-studio.booth.pm/items/8751640" rel="noopener noreferrer" target="_blank">
       商品を見る
     </a>
-
-  </div>
-
-  <div class="article-product-image">
-    <img
-      src="../images/portfolio-template.png"
-      alt="shizuki-studio ポートフォリオテンプレート"
-    >
-  </div>
-
+<p><a href="https://shizuki-studio.booth.pm/items/9321645">無料版テンプレートを試す</a></p></div>
+<div class="article-product-image">
+<img alt="shizuki-studio ポートフォリオテンプレート" src="../images/portfolio-template.png"/>
+</div>
 </aside>
-
-
-      <!-- 記事一覧へ -->
-      <div class="article-back">
-        <a href="index.html">← Articlesへ戻る</a>
-      </div>
-
-    </article>
-
-  </main>
-
-
-  <!-- FOOTER -->
-  <footer class="footer">
-
-    <div class="footer-brand">
-      <img src="../images/studio-icon.png" alt="" class="footer-logo-icon">
-
-      <div class="footer-logo-text">
-        <span class="footer-logo-main">shizuki-studio</span>
-        <span class="footer-logo-sub">DIGITAL PRODUCT STUDIO</span>
-      </div>
-    </div>
-
-    <p class="copyright">© 2026 shizuki-studio</p>
-
-  </footer>
-
+<div class="article-back"><a href="index.html">← Articlesへ戻る</a></div>
+</article></main>
+<footer class="footer">
+<div class="footer-brand">
+<img alt="" class="footer-logo-icon" src="../images/studio-icon.png"/>
+<div class="footer-logo-text">
+<span class="footer-logo-main">shizuki-studio</span>
+<span class="footer-logo-sub">DIGITAL PRODUCT STUDIO</span>
+</div>
+</div>
+<p class="copyright">© 2026 shizuki-studio</p>
+</footer>
+<script>
+(() => {
+ const isLocal = window.location.protocol === "file:";
+ const isDraft = false;
+ const publishDate = new Date("2026-10-03T09:00:00+09:00");
+ if (!isLocal && (isDraft || new Date() < publishDate)) {
+   document.body.innerHTML = `<main style="min-height:100vh;display:grid;place-items:center;padding:40px;text-align:center;font-family:sans-serif"><div><p style="margin-bottom:16px;font-size:13px;letter-spacing:.12em;color:#8aaebe">COMING SOON</p><h1 style="margin-bottom:20px;color:#596775">この記事はまだ公開されていません。</h1><p style="margin-bottom:30px;color:rgba(89,103,117,.68)">公開予定：2026.10.03</p><p><a href="index.html" style="color:#8aaebe;text-decoration:none">Articlesへ戻る →</a></p></div></main>`;
+ }
+})();
+</script>
 </body>
 </html>

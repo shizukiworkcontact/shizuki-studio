@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+{{HEAD}}
+<body>
+<header class="header">
+<a class="logo" href="../index.html">
+<img alt="" class="logo-icon" src="../images/studio-icon.png"/>
+<div class="logo-text">
+<span class="logo-main">shizuki-studio</span>
+<span class="logo-sub">DIGITAL PRODUCT STUDIO</span>
+</div>
+</a>
+<nav class="nav">
+<a href="../index.html#products">Products</a>
+<a href="index.html">Articles</a>
+<a href="../index.html#about">About</a>
+<a class="nav-contact" href="../index.html#contact">Contact</a>
+</nav>
+</header>
+<main class="article-page"><article class="article">
+<header class="article-header">
+<div class="article-meta"><span>{{CATEGORY}}</span><time datetime="{{DATE}}">{{DATE_DISPLAY}}</time></div>
+<h1>{{TITLE_HTML}}</h1>
+<p class="article-lead">{{LEAD}}</p>
+{{SUMMARY}}
+</header>
+<div class="article-body">
+{{BODY}}
+</div>
+{{SERIES_NAV}}
+{{PRODUCT}}
+<div class="article-back"><a href="index.html">← Articlesへ戻る</a></div>
+</article></main>
+<footer class="footer">
+<div class="footer-brand">
+<img alt="" class="footer-logo-icon" src="../images/studio-icon.png"/>
+<div class="footer-logo-text">
+<span class="footer-logo-main">shizuki-studio</span>
+<span class="footer-logo-sub">DIGITAL PRODUCT STUDIO</span>
+</div>
+</div>
+<p class="copyright">© 2026 shizuki-studio</p>
+</footer>
+{{PUBLISH_GUARD}}
+</body>
+</html>

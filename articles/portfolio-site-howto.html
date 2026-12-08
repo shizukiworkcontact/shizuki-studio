@@ -1,688 +1,631 @@
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>個人で活動する人のためのポートフォリオサイトの作り方 | shizuki-studio</title>
-
-  <meta
-    name="description"
-    content="個人で活動するクリエイターや個人事業主に向けて、ポートフォリオサイトの作り方をわかりやすく紹介します。必要な内容やページ構成、公開までの流れをまとめました。"
-  >
-<meta
-  property="og:title"
-  content="個人で活動する人のためのポートフォリオサイトの作り方 | shizuki-studio"
->
-
-<meta
-  property="og:description"
-  content="個人で活動するクリエイターや個人事業主に向けて、ポートフォリオサイトに必要な内容やページ構成、制作から無料公開までの流れを紹介します。"
->
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>個人で活動する人のためのポートフォリオサイトの作り方 | shizuki-studio</title>
+<meta name="description" content="個人で活動するクリエイター向けに、ポートフォリオサイトの作り方を初心者にもわかりやすく解説。載せる内容や構成、実績が少ない場合の考え方、HTML・CSSでの制作、スマホ対応、公開まで紹介します。">
+<meta property="og:title" content="個人で活動する人のためのポートフォリオサイトの作り方 | shizuki-studio">
+<meta property="og:description" content="個人で活動する人向けに、ポートフォリオサイトの目的・内容・構成からHTML・CSSでの制作、スマホ対応、公開までをまとめて紹介します。">
 <meta property="og:type" content="article">
-
-<meta
-  property="og:url"
-  content="https://shizuki-studio.netlify.app/articles/portfolio-site-howto.html"
->
-
-<meta
-  property="og:image"
-  content="https://shizuki-studio.netlify.app/images/ogp.png"
->
-
+<meta property="og:url" content="https://shizuki-studio.netlify.app/articles/portfolio-site-howto.html">
+<meta property="og:image" content="https://shizuki-studio.netlify.app/images/ogp.png">
 <meta property="og:site_name" content="shizuki-studio">
-
 <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../style.css">
-  <link rel="icon" type="image/png" href="../images/favicon.png">
-  <link
-  rel="canonical"
-  href="https://shizuki-studio.netlify.app/articles/portfolio-site-howto.html"
->
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="canonical" href="https://shizuki-studio.netlify.app/articles/portfolio-site-howto.html">
 </head>
-
 <body>
-  <!-- HEADER -->
-  <header class="header">
-
-    <a href="../index.html" class="logo">
-      <img src="../images/studio-icon.png" alt="" class="logo-icon">
-
-      <div class="logo-text">
-        <span class="logo-main">shizuki-studio</span>
-        <span class="logo-sub">DIGITAL PRODUCT STUDIO</span>
-      </div>
-    </a>
-
-    <nav class="nav">
-      <a href="../index.html#products">Products</a>
-      <a href="index.html">Articles</a>
-      <a href="../index.html#about">About</a>
-      <a href="../index.html#contact" class="nav-contact">Contact</a>
-    </nav>
-
-  </header>
-
-
-  <!-- ARTICLE -->
-  <main class="article-page">
-
-    <article class="article">
-
-      <!-- 記事ヘッダー -->
-      <header class="article-header">
-
-        <div class="article-meta">
-          <span>WEB</span>
-          <time datetime="2026-09-13">2026.09.13</time>
-        </div>
-
-        <h1>
-          個人で活動する人のための<br>
-          ポートフォリオサイトの作り方
-        </h1>
-
-        <p class="article-lead">
-          個人で仕事や制作活動をしていると、
-          「自分の活動をまとめて見せられる場所がほしい」と
-          思うことがあります。
-          この記事では、初めてポートフォリオサイトを作る人に向けて、
-          必要な内容や作り方を順番に紹介します。
-        </p>
-<div class="article-summary">
-
-  <p class="article-summary-title">
-    この記事でわかること
-  </p>
-
-  <ul>
-    <li>
-      <a href="#what-is-portfolio">
-        ポートフォリオサイトとは？
-      </a>
-    </li>
-
-    <li>
-      <a href="#portfolio-content">
-        ポートフォリオサイトに載せたい内容
-      </a>
-    </li>
-
-    <li>
-      <a href="#portfolio-structure">
-        ポートフォリオサイトの構成例
-      </a>
-    </li>
-
-    <li>
-      <a href="#portfolio-steps">
-        ポートフォリオサイトを作る手順
-      </a>
-    </li>
-
-    <li>
-      <a href="#portfolio-checklist">
-        ポートフォリオサイト公開前のチェックリスト
-      </a>
-    </li>
-
-    <li>
-      <a href="#portfolio-template">
-        自分で作るのが難しいときは
-      </a>
-    </li>
-  </ul>
-
+<header class="header">
+<a class="logo" href="../index.html">
+<img alt="" class="logo-icon" src="../images/studio-icon.png"/>
+<div class="logo-text">
+<span class="logo-main">shizuki-studio</span>
+<span class="logo-sub">DIGITAL PRODUCT STUDIO</span>
 </div>
-      </header>
+</a>
+<nav class="nav">
+<a href="../index.html#products">Products</a>
+<a href="index.html">Articles</a>
+<a href="../index.html#about">About</a>
+<a class="nav-contact" href="../index.html#contact">Contact</a>
+</nav>
+</header>
+<main class="article-page"><article class="article">
+<header class="article-header">
+<div class="article-meta"><span>WEB</span><time datetime="2026-09-13">2026.09.13</time></div>
+<h1>個人で活動する人のためのポートフォリオサイトの作り方</h1>
+<p class="article-lead">作品や活動をひとつの場所にまとめられるポートフォリオサイト。何のために作るのか、何を載せるのかという考え方から、制作・確認・公開までを初心者向けに順番に紹介します。</p>
+<div class="article-summary"><p class="article-summary-title">この記事でわかること</p><ul><li><a href="#what-is-portfolio">1. ポートフォリオサイトとは？</a></li><li><a href="#why-portfolio">2. 個人で活動する人にポートフォリオサイトは必要？</a></li><li><a href="#sns-and-site">3. SNSだけではなく自分のサイトを持つメリット</a></li><li><a href="#purpose">4. 何のために作るのかを最初に決める</a></li><li><a href="#portfolio-content">5. ポートフォリオサイトに載せたい内容</a></li><li><a href="#few-works">6. 実績が少ないときはどうする？</a></li><li><a href="#site-structure">7. 1ページ？複数ページ？構成の決め方</a></li><li><a href="#structure-example">8. 実際のポートフォリオサイト構成例</a></li><li><a href="#preparation">9. 作り始める前に用意するもの</a></li><li><a href="#making-steps">10. STEP1｜HTMLでページを作る</a></li><li><a href="#css-step">11. STEP2｜CSSでデザインする</a></li><li><a href="#responsive-step">12. STEP3｜スマートフォンに対応する</a></li><li><a href="#check-step">13. STEP4｜公開前に確認する</a></li><li><a href="#publish-step">14. STEP5｜GitHub・Netlifyで公開する</a></li><li><a href="#after-publish">15. 公開したら終わりではなく、少しずつ育てる</a></li><li><a href="#template">16. テンプレートでポートフォリオサイトを作る</a></li><li><a href="#summary">17. まとめ</a></li></ul></div>
+</header>
+<div class="article-body">
+<p>個人で作品を作ったり、サービスや商品を販売したりしていると、「自分の活動をひとつにまとめられる場所がほしい」と感じることがあります。</p>
 
+<p>SNSには日々の活動、ショップには商品、ブログには記事。活動の幅が広がるほど、自分が何をしている人なのかを、ひとつの場所で伝えるのは意外と難しくなっていきます。</p>
 
-      <!-- 記事本文 -->
-      <div class="article-body">
+<p>そんなときに役立つのが、<strong>自分の作品や活動をまとめたポートフォリオサイト</strong>です。</p>
 
-        <h2 id="what-is-portfolio">ポートフォリオサイトとは？</h2>
+<p>ポートフォリオというと、デザイナーや就職・転職活動をする人が実績を見せるためのもの、というイメージがあるかもしれません。</p>
 
+<p>ポートフォリオは、個人で創作や発信、商品販売などをしている人にとっても、自分の活動を知ってもらうための「入口」として活用できます。</p>
 
-<p>
-  ポートフォリオサイトとは、自分の作品や実績、プロフィールなどを
-  Web上にまとめたサイトのことです。
-</p>
+<p>ただ、初めて作ろうとすると、「何を載せればいい？」「HTMLやCSSが分からなくても作れる？」「作ったサイトはどうやって公開するの？」など、分からないこともたくさん出てきます。</p>
 
-<p>
-  デザイナーやイラストレーター、Web制作者などのクリエイターだけでなく、
-  個人で仕事をしている人や、これから活動を始めたい人にとっても、
-  自分が「何をしている人なのか」を伝える場所として活用できます。
-</p>
+<p>この記事では、<strong>何のためにポートフォリオサイトを作るのか、何を載せるのかという準備から、HTML・CSSを使った制作、スマートフォン対応、公開前の確認、そして実際にWeb上へ公開するところまで</strong>、初心者向けに順番に紹介します。</p>
 
-<p>
-  SNSでも作品や活動を発信できますが、過去の投稿が流れてしまったり、
-  プロフィールや実績、サービスなどの情報が分散しやすいという特徴があります。
-  ポートフォリオサイトをひとつ用意しておけば、
-  自分の活動について知りたい人に、必要な情報をまとめて見てもらうことができます。
-</p>
+<p>最初から完璧なサイトを作る必要はありません。まずは小さなポートフォリオサイトをひとつ完成させて、そこから自分の活動と一緒に少しずつ育てていきましょう。</p>
 
-<h3>個人で活動する人にもポートフォリオサイトは必要？</h3>
+<h2 id="what-is-portfolio">1. ポートフォリオサイトとは？</h2>
 
-<p>
-  必ずしも、活動を始める前から立派なポートフォリオサイトを
-  用意する必要はありません。
-</p>
+<p>ポートフォリオサイトとは、自分の作品や実績、プロフィール、活動内容などをWeb上にまとめたサイトです。</p>
 
-<p>
-  ただ、作品が少しずつ増えてきたときや、
-  SNS以外にも自分の活動をまとめる場所がほしくなったときには、
-  小さなポートフォリオサイトを作っておくと便利です。
-</p>
+<p>例えばWeb制作者なら、これまでに作ったWebサイトを掲載できます。イラストレーターなら作品を一覧で見せたり、ハンドメイド作家なら制作した作品とショップへのリンクをまとめたりできます。</p>
 
-<p>
-  最初からたくさんのページを作るのではなく、
-  プロフィールや作品、問い合わせ先など、
-  今必要な情報から少しずつ掲載していけば十分です。
-</p>
+<p>個人で商品を販売している場合は、商品やブランドについて紹介しながら、販売ページへ案内することもできます。</p>
 
+<p>つまりポートフォリオサイトは、単なる「作品集」ではありません。</p>
 
-        <h2 id="portfolio-content">ポートフォリオサイトに載せたい内容</h2>
+<p><strong>自分が何をしている人なのかを、ひとつの場所にまとめて伝えるWebサイト</strong>として考えることができます。</p>
 
-<p>
-  ポートフォリオサイトを作ろうと思っても、
-  「何を載せればいいのかわからない」と迷うことがあります。
-</p>
+<h2 id="why-portfolio">2. 個人で活動する人にポートフォリオサイトは必要？</h2>
 
-<p>
-  すべての情報を最初から揃える必要はありません。
-  まずは、自分の活動を知ってもらうために必要な情報から
-  シンプルにまとめてみましょう。
-</p>
+<p>個人で活動を始めたら、必ずポートフォリオサイトを作らなければならないわけではありません。</p>
 
-<h3>1. プロフィール</h3>
+<p>活動を始めたばかりで作品もほとんどないなら、まずSNSなどで発信を始めてもいいでしょう。</p>
 
-<p>
-  名前や活動名、仕事内容、得意なことなど、
-  自分がどんな人なのかを簡潔に紹介します。
-</p>
+<p>一方で、次のような段階になったら、ポートフォリオサイトを作る意味が出てきます。</p>
 
-<p>
-  詳しい経歴をすべて書くよりも、
-  「何をしている人なのか」が初めてサイトを見る人にも
-  伝わる内容を意識するとわかりやすくなります。
-</p>
+<ul><li>作品が少しずつ増えてきた</li><li>SNS以外にも活動をまとめる場所がほしい</li><li>自分の活動をひとつのURLで紹介したい</li><li>商品やサービスについて整理して伝えたい</li><li>自分の名前や活動名で検索されたときに見てもらえる場所を作りたい</li></ul>
 
+<p>個人で活動していると、SNSには日々の投稿、ショップには商品、ブログには記事というように、情報がいろいろな場所へ分かれていきます。</p>
 
-<h3>2. 作品・実績</h3>
+<p>そこでポートフォリオサイトを活動の中心に置いて、<strong>「私について知りたい場合は、まずここを見てください」</strong>と言える場所を作っておくと、自分の活動を伝えやすくなります。</p>
 
-<p>
-  制作した作品や、これまでの仕事・活動実績を掲載します。
-  Webサイトなら画像だけでなく、実際のページへのリンクを
-  載せることもできます。
-</p>
+<h2 id="sns-and-site">3. SNSだけではなく自分のサイトを持つメリット</h2>
 
-<p>
-  まだ実績が少ない場合は、
-  自主制作した作品を掲載しても問題ありません。
-  大切なのは数の多さよりも、
-  「どんなものを作れるのか」が伝わることです。
-</p>
+<p>InstagramやXなどのSNSでも、作品や活動について発信できます。</p>
 
+<p>それなら「SNSがあれば、わざわざポートフォリオサイトを作らなくてもいいのでは？」と思うかもしれません。</p>
 
-<h3>3. サービスや活動内容</h3>
+<p>SNSとポートフォリオサイトには、それぞれ違う役割があります。</p>
 
-<p>
-  仕事の依頼を受けている場合は、
-  提供しているサービスや対応できる内容を掲載しておくと、
-  サイトを見た人が相談しやすくなります。
-</p>
+<h3>SNSは「新しい情報を届ける」のが得意</h3>
 
-<p>
-  商品を販売している場合は、
-  オンラインショップや商品ページへのリンクを
-  まとめておくのもおすすめです。
-</p>
+<p>SNSでは、新しい作品や日々の活動を投稿できます。</p>
 
+<p>フォローしてくれている人へ新しい情報を届けたり、投稿をきっかけにまだ自分を知らない人へ見つけてもらったりすることもできます。</p>
 
-<h3>4. SNSや外部サイトへのリンク</h3>
+<p>一方で、投稿を続けるほど過去の情報は流れていきます。数か月前に掲載した作品や自己紹介を見てもらうには、過去の投稿までさかのぼってもらわなければならないことがあります。</p>
 
-<p>
-  InstagramやXなどで活動を発信している場合は、
-  ポートフォリオサイトからSNSへ移動できるようにしておきます。
-</p>
+<h3>ポートフォリオサイトは「情報を整理して見せる」のが得意</h3>
 
-<p>
-  BOOTHなどのショップや、作品を掲載している外部サービスがあれば、
-  それらもまとめておくと、
-  ポートフォリオサイトを活動全体の入口として使えます。
-</p>
+<p>ポートフォリオサイトなら、次のような情報を自分で決めた順番で整理して掲載できます。</p>
 
+<ul><li>作品</li><li>プロフィール</li><li>商品・サービス</li><li>SNS</li><li>ショップ</li><li>お問い合わせ</li></ul>
 
-<h3>5. お問い合わせ先</h3>
+<p>掲載場所を自分で決められるため、過去の作品やプロフィールも見つけてもらいやすくなります。</p>
 
-<p>
-  仕事の相談や質問を受けられるように、
-  メールアドレスやお問い合わせフォームなどの
-  連絡方法を用意しておきます。
-</p>
+<p>そのため、次のような流れを作ることもできます。</p>
 
-<p>
-  メールアドレスを掲載する場合は、
-  クリックしてメールを作成できるリンクだけでなく、
-  コピーできるようにアドレス自体も表示しておくと便利です。
-</p>
+<p><strong>SNSで自分を知ってもらう → ポートフォリオサイトへ来てもらう → 作品や活動について詳しく知ってもらう → ショップや問い合わせなど次の場所へ進んでもらう</strong></p>
 
-<h2 id="portfolio-structure">ポートフォリオサイトの構成例</h2>
+<p>SNSとポートフォリオサイトは、どちらか一方を選ぶというより、<strong>役割を分けて組み合わせる</strong>ことができます。</p>
 
-<p>
-  掲載したい内容が決まったら、
-  次はそれぞれの情報をどのような順番で見せるか考えてみましょう。
-</p>
+<h2 id="purpose">4. 何のために作るのかを最初に決める</h2>
 
-<p>
-  初めてポートフォリオサイトを作る場合は、
-  すべての情報を1ページにまとめたシンプルな構成でも十分です。
-</p>
+<p>ポートフォリオサイトを作る前に、一度考えておきたいことがあります。</p>
 
-<p>
-  このとき、最初にプロフィールを詳しく紹介するよりも、
-  作品や実績、活動内容を先に見せる構成がおすすめです。
-</p>
+<p>それが、<strong>「このサイトを見た人に、何を知ってほしいのか」</strong>です。</p>
 
-<div class="article-example">
+<h3>作品を見てもらいたい</h3>
 
-  <p class="article-example-title">
-    シンプルなポートフォリオサイトの例
-  </p>
+<p>作品を見てもらうことが目的なら、WORKを目立つ位置に配置します。</p>
 
-  <div class="article-example-flow">
-    <span>TOP</span>
-    <span>↓</span>
-    <span>作品・実績</span>
-    <span>↓</span>
-    <span>サービス・活動内容</span>
-    <span>↓</span>
-    <span>プロフィール</span>
-    <span>↓</span>
-    <span>SNS・ショップ</span>
-    <span>↓</span>
-    <span>お問い合わせ</span>
-  </div>
+<h3>仕事について知ってもらいたい</h3>
 
+<p>仕事の相談につなげたいなら、対応できることや実績、問い合わせ方法をわかりやすくします。</p>
+
+<h3>商品を販売したい</h3>
+
+<p>自分の商品を販売しているなら、商品を紹介してショップへ移動できるようにします。</p>
+
+<h3>自分の活動全体をまとめたい</h3>
+
+<p>作品・商品・SNS・記事など複数の活動をしているなら、それぞれの入口をポートフォリオサイトにまとめることもできます。</p>
+
+<p>目的によって、必要な内容や目立たせる場所は変わります。</p>
+
+<p>「ポートフォリオにはこれを載せなければならない」と考えるよりも、<strong>自分のことを初めて知った人に何を伝えたいか</strong>から考えると、必要な内容を決めやすくなります。</p>
+
+<h2 id="portfolio-content">5. ポートフォリオサイトに載せたい内容</h2>
+
+<p>では、実際にどんな情報を載せればいいのでしょうか。</p>
+
+<p>最初のポートフォリオサイトなら、<strong>TOP・WORK・ABOUT・CONTACT</strong>の4つを基本に考えると作りやすくなります。</p>
+
+<h3>TOP｜最初に「何をしている人か」を伝える</h3>
+
+<p>TOPは、サイトを開いた人が最初に見る場所です。</p>
+
+<p>ここでは、名前・活動名、何をしている人なのか、短い紹介文などを掲載します。</p>
+
+<p>例えば、次のくらいの短い文章でも構いません。</p>
+
+<pre><code class="language-text">mio portfolio
+
+Webデザインを中心に活動する
+個人クリエイターです。</code></pre>
+
+<p>最初から詳しいプロフィールをすべて書くのではなく、まず「誰の、何のサイトなのか」が伝わることを意識します。</p>
+
+<h3>WORK｜作品や実績を見せる</h3>
+
+<p>WORKには、自分が制作した作品やこれまでの実績を掲載します。</p>
+
+<p>作品ごとに、次のような情報があると内容を理解しやすくなります。</p>
+
+<ul><li>作品画像</li><li>作品名</li><li>何を制作したのか</li><li>簡単な説明</li><li>必要に応じて制作時期や使用ツール</li></ul>
+
+<p>Webサイトなど公開できる作品なら、実際のページへのリンクを付けることもできます。</p>
+
+<h3>ABOUT｜どんな人が作っているのか伝える</h3>
+
+<p>ABOUTでは、自分自身について紹介します。</p>
+
+<p>例えば、次のような内容です。</p>
+
+<ul><li>名前・活動名</li><li>現在の活動</li><li>得意なこと</li><li>使用できるツールやスキル</li><li>制作で大切にしていること</li><li>必要に応じて経歴</li></ul>
+
+<p>履歴書のようにすべての経歴を書く必要はありません。</p>
+
+<p>ポートフォリオサイトの目的に合わせて、<strong>活動について知ってもらうために必要な情報</strong>を選びます。</p>
+
+<h3>CONTACT｜次の行動につなげる</h3>
+
+<p>作品やプロフィールを見て興味を持ってもらえても、そのあと何をすればいいかわからなければ、そこで終わってしまいます。</p>
+
+<p>そこでCONTACTには、メール、お問い合わせフォーム、SNS、ショップ、その他の活動ページなどへのリンクを用意します。</p>
+
+<p>仕事の問い合わせを受けたい人と、商品を見てもらいたい人では、必要なリンクも違います。</p>
+
+<p><strong>サイトを見た人に次にどこへ行ってほしいか</strong>を考えて用意しましょう。</p>
+
+<h3>必要ならPRODUCTSやARTICLESを追加する</h3>
+
+<p>活動によっては、TOP・WORK・ABOUT・CONTACT以外の内容を追加しても構いません。</p>
+
+<p>商品を販売しているならPRODUCTS、記事を書いているならARTICLESなどを追加できます。</p>
+
+<p>最初からすべて用意する必要はありません。活動が広がってきたときに、必要なものを少しずつ追加していけば大丈夫です。</p>
+
+<div class="related-article">
+<a class="related-article-card" href="portfolio-site-content.html">
+<span class="related-article-label">あわせて読みたい</span>
+<strong>ポートフォリオサイトには何を載せる？個人クリエイター向け構成例</strong>
+<span class="related-article-description">
+      プロフィールや作品紹介、お問い合わせなど、ポートフォリオサイトに必要な内容とページ構成を具体例とともに解説します。
+    </span>
+<span class="related-article-link">記事を読む →</span>
+</a>
 </div>
 
-<p>
-  初めてサイトを訪れた人は、
-  まだ自分自身について詳しく知っているとは限りません。
-  そこで最初に作品や実績を見せることで、
-  「何を作っている人なのか」「どんな活動をしているのか」を
-  すぐに伝えやすくなります。
-</p>
+<h2 id="few-works">6. 実績が少ないときはどうする？</h2>
 
-<p>
-  作品や活動に興味を持ってもらえたら、
-  そのあとにプロフィールを見てもらうことで、
-  制作者自身についても知ってもらうことができます。
-</p>
+<p>ポートフォリオサイトを作ろうと思ったとき、「まだ載せられるような実績がない」と悩むことがあります。</p>
 
-<p>
-  ただし、最適な順番はポートフォリオの目的によって変わります。
-  自分自身の経歴や専門性が重要な仕事であれば、
-  プロフィールを早い段階に置く方法もあります。
-  「サイトを訪れた人に、まず何を知ってほしいか」を考えて
-  順番を決めるのがおすすめです。
-</p>
+<p>でも、ポートフォリオに掲載するものは、仕事として依頼された制作物だけではありません。</p>
 
-<p>
-  作品数や情報量が増えてきたら、
-  WorksやProfileなどを別ページに分けても構いません。
-  まずは今ある情報をわかりやすく見せることを優先して、
-  必要になったときにページを増やしていきましょう。
-</p>
-       
-<h2 id="portfolio-steps">ポートフォリオサイトを作る手順</h2>
+<p>自分でテーマを決めて作った<strong>自主制作作品</strong>も掲載できます。</p>
 
-<p>
-  ポートフォリオサイトは、HTMLやCSSを使って自分で作ることもできます。
-  最初は難しそうに見えますが、必要な工程をひとつずつ進めれば、
-  シンプルなサイトなら少しずつ形にしていけます。
-</p>
+<p>例えばWeb制作なら、次のような作品を作ることができます。</p>
 
+<ul><li>架空のカフェのWebサイト</li><li>自分自身のプロフィールサイト</li><li>架空の商品紹介ページ</li><li>オリジナルブランドのサイト</li></ul>
 
-<h3>1. 載せたい内容を整理する</h3>
+<p>実際の依頼ではなくても、<strong>どんなデザインを作れるのか、どんな技術を使えるのか、どんなものを作りたいのか</strong>を伝える材料になります。</p>
 
-<p>
-  まずは、サイトに何を載せたいのかを整理します。
-</p>
+<p>ただし、実案件ではない作品を実績のように見せるのではなく、「自主制作」「架空サイト」などとわかるようにしておきましょう。</p>
 
-<p>
-  プロフィール、作品や実績、サービス内容、SNS、
-  お問い合わせ先など、必要な情報を書き出してみましょう。
-</p>
+<p>そして、作品数が少ないからといって無理に数を増やす必要もありません。</p>
 
-<p>
-  最初からすべてを用意する必要はありません。
-  今の活動に必要なものだけでも、十分ポートフォリオサイトとして使えます。
-</p>
+<p>3つしか作品がないなら、まず3つから始めることもできます。活動を続けながら作品が増えたときに追加していけば、ポートフォリオも少しずつ成長していきます。</p>
 
+<h2 id="site-structure">7. 1ページ？複数ページ？構成の決め方</h2>
 
-<h3>2. サイトの構成を決める</h3>
+<p>ポートフォリオサイトには、大きく分けると、<strong>ひとつのページにまとめる方法</strong>と<strong>複数のページに分ける方法</strong>があります。</p>
 
-<p>
-  次に、どんな順番で情報を見せるかを決めます。
-</p>
+<h3>初めてなら1ページ構成でも十分</h3>
 
-<p>
-  たとえば、トップページに
-  プロフィール、作品、サービス、お問い合わせをまとめる
-  1ページ構成なら、初めてでも比較的作りやすくなります。
-</p>
+<p>例えば、次の内容をひとつのページの中に並べます。</p>
 
-<p>
-  情報が増えてきたら、
-  プロフィールページや商品ページなどを追加していくこともできます。
-</p>
+<p><strong>TOP → WORK → ABOUT → CONTACT</strong></p>
 
+<p>情報量がそれほど多くない場合は、この形でも十分ポートフォリオとして使えます。</p>
 
-<h3>3. HTMLとCSSでページを作る</h3>
+<p>ファイルも少なくなるため、初めてHTML・CSSでWebサイトを作る場合にも取り組みやすい構成です。</p>
 
-<p>
-  サイトの内容が決まったら、HTMLとCSSを使ってページを作ります。
-</p>
+<h3>情報が増えたら複数ページへ</h3>
 
-<p>
-  HTMLは、見出しや文章、画像、リンクなど、
-  ページの内容や構造を作るためのものです。
-  CSSでは、文字の大きさや色、余白、レイアウトなど、
-  サイトの見た目を整えます。
-</p>
+<p>作品や商品、記事などが増えてきたら、TOP、WORKS、WORK DETAIL、ABOUT、PRODUCTS、ARTICLES、CONTACTのようにページを分けることもできます。</p>
 
-<p>
-  コードを書くときは、Visual Studio Code（VS Code）のような
-  コードエディターを使うと編集しやすくなります。
-</p>
+<p>ただし、最初から将来必要になるかもしれないページをすべて作る必要はありません。</p>
 
-<p>
-  HTMLやCSSを編集したら、
-  ブラウザで実際のページを開いて表示を確認しましょう。
-  コードを編集しながらこまめに確認することで、
-  レイアウトの崩れや表示の違いにも気づきやすくなります。
-</p>
+<p>今必要な情報だけで始めて、<strong>情報量に合わせてサイトも育てていく</strong>方が管理しやすくなります。</p>
 
+<h2 id="structure-example">8. 実際のポートフォリオサイト構成例</h2>
 
-<h3>4. スマートフォン用の表示を整えて確認する</h3>
+<p>初めて作るなら、例えば次のような構成にできます。</p>
 
-<p>
-  パソコン用のページができたら、
-  スマートフォンでも見やすく表示されるようにCSSを調整します。
-</p>
+<h3>TOP</h3>
 
-<p>
-  画面幅に合わせてレイアウトや文字サイズなどを変更する
-  メディアクエリを追加することで、
-  パソコンとスマートフォンそれぞれに合った表示にすることができます。
-</p>
+<pre><code class="language-text">mio portfolio
 
-<p>
-  CSSを調整したら、ブラウザで実際のページを開いて、
-  文字が小さすぎないか、レイアウトが崩れていないか、
-  リンクやボタンが正しく動くかなどを確認しておきましょう。
-</p>
+Webデザインを中心に活動する
+個人クリエイターです。
 
+VIEW WORKS</code></pre>
 
-<h3>5. GitHubにファイルを保存する</h3>
+<h3>WORK</h3>
 
-<p>
-  サイトができたら、HTMLやCSS、画像などのファイルを
-  GitHubのリポジトリにアップロードします。
-</p>
+<pre><code class="language-text">WORK 01
+Cafe Website
+架空カフェのWebサイトデザイン
 
-<p>
-  GitHubに保存しておくことで、
-  サイトのファイルをWeb上で管理しやすくなり、
-  Netlifyなどの公開サービスとも連携できます。
-</p>
+WORK 02
+Product Landing Page
+オリジナル商品の紹介ページ</code></pre>
 
+<h3>ABOUT</h3>
 
-<h3>6. Netlifyでサイトを無料公開する</h3>
+<pre><code class="language-text">ABOUT
 
-<p>
-  GitHubに保存したサイトは、
-  Netlifyを使って無料でWeb上に公開することができます。
-</p>
+mio
 
-<p>
-  NetlifyとGitHubのリポジトリを連携しておけば、
-  GitHub側のファイルを更新したときに、
-  公開しているサイトにも変更を反映しやすくなります。
-</p>
+Webデザインを中心に、
+Webサイトやバナーなどを制作しています。</code></pre>
 
-<p>
-  独自ドメインを取得しなくても、
-  「〇〇.netlify.app」という形式のURLを使えるため、
-  まずは費用をかけずに自分のサイトを公開してみたい人にも使いやすい方法です。
-</p>
+<h3>CONTACT</h3>
 
+<pre><code class="language-text">CONTACT
 
-<h3>7. 公開後も少しずつ更新する</h3>
+制作についてのお問い合わせはこちら
 
-<p>
-  ポートフォリオサイトは、一度作ったら終わりではありません。
-</p>
+Mail
+Instagram</code></pre>
 
-<p>
-  新しい作品ができたときや、活動内容が変わったときに、
-  少しずつ内容を更新していくことで、
-  今の自分の活動が伝わるサイトになります。
-</p>
+<p>これだけでも、<strong>誰なのか、何を作っているのか、どんな人なのか、どこから連絡できるのか</strong>をひとつのページで伝えることができます。</p>
 
-<p>
-  最初から完璧なサイトを目指すよりも、
-  まず公開して、必要に応じて育てていくのがおすすめです。
-</p>
+<p>デザインや機能を増やす前に、まずこの基本的な情報が伝わる状態を作ることが大切です。</p>
 
-<h2 id="portfolio-checklist">ポートフォリオサイト公開前のチェックリスト</h2>
+<h2 id="preparation">9. 作り始める前に用意するもの</h2>
 
-<p>
-  サイトが完成したら、公開する前に一度全体を確認してみましょう。
-  デザインだけでなく、実際にサイトを訪れた人が
-  問題なく使えるかを確認することも大切です。
-</p>
+<p>構成が決まったら、Webサイト制作に必要なものを準備します。</p>
 
-<div class="article-checklist">
+<h3>掲載する文章</h3>
 
-  <p class="article-checklist-title">
-    公開前に確認したいこと
-  </p>
+<p>最初に、名前・活動名、TOPの紹介文、作品名と説明、プロフィール、問い合わせ先などを書き出しておきます。</p>
 
-  <ul>
-    <li>パソコンとスマートフォンの両方で表示を確認した</li>
-    <li>文字や画像が画面からはみ出していない</li>
-    <li>作品やプロフィールなど、必要な情報が掲載されている</li>
-    <li>画像が正しく表示されている</li>
-    <li>メニューやボタンのリンクが正しく動く</li>
-    <li>SNSやショップへのリンクが正しい</li>
-    <li>お問い合わせ方法がわかりやすく掲載されている</li>
-    <li>ページごとにわかりやすいタイトルを設定している</li>
-    <li>ページの内容を説明するdescriptionを設定している</li>
-  </ul>
+<p>コードを書きながら内容まで考え始めると作業が複雑になりやすいため、先に簡単な文章を用意しておくと進めやすくなります。</p>
 
+<h3>作品画像</h3>
+
+<p>WORKに掲載する画像も用意します。</p>
+
+<p>Webサイトのスクリーンショット、イラスト、商品写真など、自分の作品がわかる画像を選びます。</p>
+
+<h3>Webサイトを編集するソフト</h3>
+
+<p>HTMLやCSSを書く場合は、コードエディターを使います。</p>
+
+<p>このサイトのチュートリアルでは、Visual Studio Code（VS Code）を使って制作します。</p>
+
+<h3>ファイルを保存するフォルダ</h3>
+
+<p>Webサイト用のフォルダをひとつ作り、次のようにファイルをまとめます。</p>
+
+<pre><code class="language-text">sample-portfolio/
+├── index.html
+├── style.css
+└── images/</code></pre>
+
+<p><code>index.html</code>にはページの内容、<code>style.css</code>にはデザイン、<code>images</code>には画像を保存します。</p>
+
+<h2 id="making-steps">10. STEP1｜HTMLでページを作る</h2>
+
+<p>準備ができたら、HTMLでWebサイトの内容を作ります。</p>
+
+<p>HTMLは、Webページの<strong>内容や構造</strong>を作るためのものです。</p>
+
+<p>例えば、次のように書くと見出しと文章を表示できます。</p>
+
+<pre><code class="language-html">&lt;h1&gt;mio portfolio&lt;/h1&gt;
+
+&lt;p&gt;
+  Webデザインを中心に活動する
+  個人クリエイターです。
+&lt;/p&gt;</code></pre>
+
+<p>さらに、WORKの内容もHTMLで作っていきます。</p>
+
+<pre><code class="language-html">&lt;section id=&quot;works&quot;&gt;
+  &lt;h2&gt;WORK&lt;/h2&gt;
+
+  &lt;article&gt;
+    &lt;h3&gt;Cafe Website&lt;/h3&gt;
+    &lt;p&gt;架空カフェのWebサイトデザイン&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/section&gt;</code></pre>
+
+<p>この段階では、見た目がシンプルでも問題ありません。</p>
+
+<p>まずはTOP・WORK・ABOUT・CONTACTの内容がブラウザに表示される状態を作ります。</p>
+
+<div class="related-article">
+<a class="related-article-card" href="html-website-howto.html">
+<span class="related-article-label">あわせて読みたい</span>
+<strong>初心者向け｜HTMLでWebサイトを作る方法【その1：HTML編】</strong>
+<span class="related-article-description">
+      HTMLの基本から、Webページの構造を作る方法まで、初心者向けに順番に解説します。
+    </span>
+<span class="related-article-link">記事を読む →</span>
+</a>
 </div>
 
+<h2 id="css-step">11. STEP2｜CSSでデザインする</h2>
+
+<p>HTMLで内容ができたら、CSSで見た目を整えます。</p>
+
+<p>CSSでは、文字サイズ、フォント、色、背景、余白、横並び・縦並び、カード、ボタンなどを設定できます。</p>
+
+<p>例えば、次のようにCSSを追加することで、ページ全体の見た目を調整できます。</p>
+
+<pre><code class="language-css">body {
+  margin: 0;
+  color: #333333;
+  background: #ffffff;
+}
+
+section {
+  padding: 80px 10%;
+}</code></pre>
+
+<p>デザインするときは、装飾を増やすことだけではなく、<strong>文章を読みやすくする、作品を見つけやすくする、どこを押せばいいかわかるようにする</strong>ことも意識します。</p>
+
+<p>「きれいなサイト」と「使いやすいサイト」の両方を目指して少しずつ整えていきましょう。</p>
+
+<div class="related-article">
+<a class="related-article-card" href="css-website-howto.html">
+<span class="related-article-label">あわせて読みたい</span>
+<strong>初心者向け｜CSSでWebサイトをデザインする方法【その2：CSS編】</strong>
+<span class="related-article-description">
+      CSSの基本から、文字や色、余白、レイアウトの調整まで、Webサイトのデザイン方法を順番に解説します。
+    </span>
+<span class="related-article-link">記事を読む →</span>
+</a>
+</div>
+
+<h2 id="responsive-step">12. STEP3｜スマートフォンに対応する</h2>
+
+<p>パソコン向けのデザインができたら、スマートフォンでも見やすくします。</p>
+
+<p>例えばパソコンではWORKを2列で並べていても、スマートフォンでは横幅が足りなくなることがあります。</p>
+
+<p>以下は、CSS Gridで2列に設定済みの .works-grid を1列に変更する例です。</p>
+
+<p>そこで、次のようなCSSを追加すると、小さな画面では1列に変更できます。</p>
+
+<pre><code class="language-css">@media (max-width: 700px) {
+
+  .works-grid {
+    grid-template-columns: 1fr;
+  }
+
+}</code></pre>
+
+<p>ほかにも、見出しを少し小さくする、左右の余白を減らす、ナビゲーションの間隔を調整する、ボタンを押しやすくするなど、画面の大きさに合わせて調整します。</p>
+
+<p>このように画面幅に応じて表示を変えることを、<strong>レスポンシブ対応</strong>と呼びます。</p>
+
+<div class="related-article">
+<a class="related-article-card" href="responsive-website-howto.html">
+<span class="related-article-label">あわせて読みたい</span>
+<strong>初心者向け｜Webサイトをスマホ対応する方法【その3：レスポンシブ編】</strong>
+<span class="related-article-description">
+      画面サイズに合わせてレイアウトを調整する、レスポンシブデザインの基本と実装方法を解説します。
+    </span>
+<span class="related-article-link">記事を読む →</span>
+</a>
+</div>
+
+<h2 id="check-step">13. STEP4｜公開前に確認する</h2>
+
+<p>サイトが完成したら、公開する前に全体を確認します。</p>
+
+<p>最低限、次の内容を確認しましょう。</p>
+
+<ul><li>仮の文章が残っていない</li><li>誤字・脱字がない</li><li>作品画像が正しく表示される</li><li>リンクやボタンが動く</li><li>パソコンでレイアウトが崩れていない</li><li>スマートフォンでも見やすい</li><li>問い合わせ先が正しい</li><li>公開したくない個人情報が入っていない</li></ul>
+
+<p>さらに、ページタイトル、description、画像のalt、ファイル名、faviconなども確認しておくと、より整った状態で公開できます。</p>
+
+<div class="related-article">
+<a class="related-article-card" href="portfolio-site-checklist.html">
+<span class="related-article-label">あわせて読みたい</span>
+<strong>ポートフォリオサイトを公開する前に確認したいチェックリスト</strong>
+<span class="related-article-description">
+      リンクや表示の崩れ、スマートフォンでの見え方など、Webサイトを公開する前に確認しておきたいポイントをまとめています。
+    </span>
+<span class="related-article-link">記事を読む →</span>
+</a>
+</div>
+
+<h2 id="publish-step">14. STEP5｜GitHub・Netlifyで公開する</h2>
+
+<p>Webサイトが完成しても、自分のパソコンに保存されているだけでは、ほかの人はURLからアクセスできません。</p>
+
+<p>そこで、最後にWebサイトをインターネット上へ公開します。</p>
+
+<p>HTMLとCSSで作ったシンプルなWebサイトなら、<strong>GitHubとNetlify</strong>を使って公開する方法があります。</p>
+
+<p>無料プランには利用条件や上限があります。公開前に各サービスの最新の利用条件を確認しましょう。</p>
+
+<p>大まかな流れは次の通りです。</p>
+
+<p><strong>GitHubにWebサイトのファイルを保存する → GitHubとNetlifyを連携する → Netlifyでサイトを公開する</strong></p>
+
+<p>公開すると、次のようなURLからWebサイトへアクセスできるようになります。</p>
+
+<pre><code class="language-text">https://サイト名.netlify.app/</code></pre>
+
+<p>URLをSNSのプロフィールなどに掲載すれば、自分のポートフォリオを見てもらうことができます。</p>
+
+<div class="related-article">
+<a class="related-article-card" href="website-publish-github-netlify.html">
+<span class="related-article-label">あわせて読みたい</span>
+<strong>初心者向け｜作ったWebサイトを無料で公開する方法【GitHub・Netlify編】</strong>
+<span class="related-article-description">
+      GitHubとNetlifyを使って、制作したWebサイトをインターネット上に無料で公開するまでの手順を解説します。
+    </span>
+<span class="related-article-link">記事を読む →</span>
+</a>
+</div>
+
+<h2 id="after-publish">15. 公開したら終わりではなく、少しずつ育てる</h2>
+
+<p>ポートフォリオサイトは、一度公開したら完成して二度と変更しないものではありません。</p>
+
+<p>活動を続けていれば、新しい作品ができる、できることが増える、活動内容が変わる、新しい商品を販売するなど、自分自身も少しずつ変わっていきます。</p>
+
+<p>そのときはポートフォリオサイトも更新します。</p>
+
+<p>例えば新しい作品ができたらWORKへ追加し、活動内容が変わったらABOUTを書き換えます。</p>
+
+<p>最初は1ページだったサイトに、あとから商品ページや記事ページを追加することもできます。</p>
+
+<p>そのため、「もっと作品が増えてから作ろう」「全部決まってから公開しよう」と待ち続ける必要はありません。</p>
+
+<p><strong>今の自分を伝えられる小さなサイトを作り、活動と一緒に育てていく。</strong></p>
+
+<p>それもポートフォリオサイトの作り方のひとつです。</p>
+
+<h2 id="template">16. テンプレートでポートフォリオサイトを作る</h2>
+
+<p>ポートフォリオサイトは、HTMLやCSSを使って一から制作するだけでなく、あらかじめ用意されたテンプレートを活用して作ることもできます。</p>
+
+<p>テンプレートとは、Webサイトの基本的な構成やデザインがあらかじめ用意されたものです。ページのレイアウトや装飾を最初から考える必要がなく、既存のデザインをもとに自分のサイトを作り始められます。</p>
+
+<p>特に、次のような人におすすめの方法です。</p>
+
+<ul><li>HTMLやCSSを一から書くことに不安がある人</li><li>サイトの構成やデザインを考えるのが難しい人</li><li>できるだけ早く作品や活動を紹介するサイトを用意したい人</li><li>完成したWebサイトを参考にしながら、少しずつカスタマイズしてみたい人</li></ul>
+
+<p>テンプレートを使う場合は、用意されたプロフィールや作品紹介などの内容を、自分の情報に置き換えながら制作を進めます。</p>
+
+<p>また、HTMLやCSSを編集できるテンプレートであれば、文字の色や背景、余白、レイアウトなどを調整して、自分の活動に合ったデザインに変更することもできます。</p>
+
+<p>完成したコードを参考にしながら編集できるため、Webサイトの仕組みを学ぶきっかけにもなるでしょう。</p>
+
+<h3>shizuki-studioのポートフォリオサイトテンプレート</h3>
+
+<p>shizuki-studioでは、個人で創作や制作活動を行う人に向けた、ポートフォリオサイトテンプレートを販売しています。</p>
+
+<p>作品や活動を紹介するためのWebサイトを、あらかじめ用意されたデザインをもとに作り始められるテンプレートです。</p>
+
+<p>サイトの構成やデザインを一から考える負担を減らし、プロフィールや作品情報など、自分の活動を伝えるための内容を整えることに集中できます。</p>
+
+<p>「まずは自分の作品を紹介する場所を作りたい」「用意されたデザインを自分好みに編集してみたい」という人は、テンプレートから制作を始めてみるのもよいでしょう。</p>
+
+<p>一からWebサイトを制作してみたい人は、このサイトのHTML・CSSチュートリアルを参考にしてみてください。</p>
+
+<p>自分の目的や経験に合った方法を選びながら、ポートフォリオサイトを形にしていきましょう。</p>
+
+<p>まず試してみたい方は無料版を、制作・公開ガイドや3色のデザインを使いたい方は有料版をご覧ください。</p>
+
+<div class="product-showcase">
+<div class="product-showcase-image">
+<img alt="ポートフォリオサイトテンプレートのプレビュー" loading="lazy" src="../images/portfolio-template.png"/>
+</div>
+<div class="product-showcase-content">
+<span class="product-showcase-label">
+      shizuki-studio | WEB TEMPLATE
+    </span>
+<h3>ポートフォリオサイトテンプレート</h3>
 <p>
-  特にスマートフォンでの表示は忘れずに確認しておきましょう。
-  パソコンではきれいに表示されていても、
-  画面幅が変わることでレイアウトが崩れることがあります。
-</p>
+      作品や活動を、自分らしく紹介するための
+      ポートフォリオサイトテンプレート。
+      用意されたデザインをもとに、
+      自分だけのWebサイトを作り始められます。
+    </p>
+<ul>
+<li>基本的なデザインが用意されている</li>
+<li>プロフィールや作品情報を編集できる</li>
+<li>HTML・CSSを学びながらカスタマイズできる</li>
+</ul>
+<a class="product-showcase-button" href="https://shizuki-studio.booth.pm/items/8751640" rel="noopener noreferrer" target="_blank">
+      テンプレートの詳細を見る →
+    </a><p><a href="https://shizuki-studio.booth.pm/items/9321645" rel="noopener noreferrer" target="_blank">無料版のテンプレートを見る →</a></p>
+</div>
+</div>
 
-<p>
-  また、公開したあとに修正しても問題ありません。
-  実際のサイトを使いながら気づいたところを直し、
-  少しずつ使いやすいポートフォリオサイトにしていきましょう。
-</p>
+<h2 id="summary">17. まとめ</h2>
 
-        
-<h2 id="portfolio-template">自分で作るのが難しいときは</h2>
+<p>ポートフォリオサイトは、作品を並べるだけではなく、<strong>自分が何をしている人なのか、どんなものを作っているのか、どんな活動をしているのか、もっと知りたい場合はどこへ行けばいいのか</strong>を、ひとつの場所に整理して伝えることができるWebサイトです。</p>
 
-<p>
-  ポートフォリオサイトは自分で作ることもできますが、
-  HTMLやCSSを一から書いたり、デザインやページ構成を考えたりするには
-  ある程度の時間が必要です。
-</p>
+<p>初めて作る場合は、次の順番で進めることができます。</p>
 
-<p>
-  「自分のサイトはほしいけれど、どこから作ればいいかわからない」
-  「デザインを一から考えるのが難しい」という場合は、
-  ポートフォリオ用のテンプレートを使う方法もあります。
-</p>
+<p><strong>目的を決める → 載せる内容を整理する → サイトの構成を決める → HTMLで内容を作る → CSSでデザインする → スマートフォンに対応する → 公開前に確認する → Webサイトを公開する</strong></p>
 
-<p>
-  テンプレートを使えば、あらかじめ用意されたページをもとに、
-  プロフィールや作品、文章、画像などを自分の内容に変更しながら
-  サイトを作ることができます。
-</p>
+<p>最初から大きなサイトを作る必要はありません。</p>
 
-<h3>テンプレートを使って、自分のサイトを作る</h3>
+<p>作品が少なければ、今ある作品から。情報が少なければ、TOP・WORK・ABOUT・CONTACTだけの1ページから。</p>
 
-<p>
-  shizuki-studioでは、
-  HTMLとCSSで作られたポートフォリオサイトのテンプレートを
-  用意しています。
-</p>
+<p>まずは<strong>今の自分の活動を伝えられる場所をひとつ作ること</strong>から始めてみましょう。</p>
 
-<p>
-  ファイルの編集方法からWeb上に公開するまでの手順をまとめた
-  説明書も付属しているため、
-  初めて自分のWebサイトを作る方にも使っていただけます。
-</p>
+<p>そして作品や活動が増えるたびに、ポートフォリオサイトも少しずつ育てていけば大丈夫です。</p>
 
-<p>
-  自分の活動をまとめる場所がほしいと思ったら、
-  まずは小さなサイトから作ってみてください。
-  作品や活動と一緒に少しずつ更新していけば、
-  自分らしいポートフォリオサイトに育てていくことができます。
-</p>
-
-      </div>
-
-
-      <!-- 商品導線 -->
-      <aside class="article-product">
-
-  <div class="article-product-content">
-
-    <p class="article-product-label">
+<p><a href="portfolio-site-content.html">次に読む｜ポートフォリオサイトには何を載せる？個人クリエイター向け構成例 →</a></p>
+</div>
+<nav class="article-series" aria-label="ポートフォリオサイト制作シリーズ"><p class="article-series-label">ポートフォリオサイトを作る</p><div class="series-steps"><a class="series-step is-current" href="portfolio-site-howto.html">全体像</a><a class="series-step " href="portfolio-site-content.html">内容・構成</a><a class="series-step " href="html-website-howto.html">HTML</a><a class="series-step " href="css-website-howto.html">CSS</a><a class="series-step " href="responsive-website-howto.html">スマホ対応</a><a class="series-step " href="portfolio-site-checklist.html">公開前チェック</a><a class="series-step " href="website-publish-github-netlify.html">公開</a></div><div class="series-prev-next"><a href="portfolio-site-content.html">次の記事 →<br><strong>ポートフォリオサイトには何を載せる？個人クリエイター向け構成例</strong></a></div></nav>
+<aside class="article-product">
+<div class="article-product-content">
+<p class="article-product-label">
       PORTFOLIO TEMPLATE
     </p>
-
-    <h2>
-      すぐに使える<br>
+<h2>
+      すぐに使える<br/>
       ポートフォリオテンプレート
     </h2>
-
-    <p>
+<p>
       shizuki-studioでは、HTMLとCSSを編集して使える
       シンプルなポートフォリオサイトのテンプレートを販売しています。
     </p>
-
-    <a
-      href="https://shizuki-studio.booth.pm/items/8751640"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="button"
-    >
+<a class="button" href="https://shizuki-studio.booth.pm/items/8751640" rel="noopener noreferrer" target="_blank">
       商品を見る
     </a>
-
-  </div>
-
-  <div class="article-product-image">
-    <img
-      src="../images/portfolio-template.png"
-      alt="shizuki-studio ポートフォリオテンプレート"
-    >
-  </div>
-
+<p><a href="https://shizuki-studio.booth.pm/items/9321645">無料版テンプレートを試す</a></p></div>
+<div class="article-product-image">
+<img alt="shizuki-studio ポートフォリオテンプレート" src="../images/portfolio-template.png"/>
+</div>
 </aside>
-
-
-      <!-- 記事一覧へ -->
-      <div class="article-back">
-        <a href="index.html">← Articlesへ戻る</a>
-      </div>
-
-    </article>
-
-  </main>
-
-
-  <!-- FOOTER -->
-  <footer class="footer">
-
-    <div class="footer-brand">
-      <img src="../images/studio-icon.png" alt="" class="footer-logo-icon">
-
-      <div class="footer-logo-text">
-        <span class="footer-logo-main">shizuki-studio</span>
-        <span class="footer-logo-sub">DIGITAL PRODUCT STUDIO</span>
-      </div>
-    </div>
-
-    <p class="copyright">© 2026 shizuki-studio</p>
-
-  </footer>
+<div class="article-back"><a href="index.html">← Articlesへ戻る</a></div>
+</article></main>
+<footer class="footer">
+<div class="footer-brand">
+<img alt="" class="footer-logo-icon" src="../images/studio-icon.png"/>
+<div class="footer-logo-text">
+<span class="footer-logo-main">shizuki-studio</span>
+<span class="footer-logo-sub">DIGITAL PRODUCT STUDIO</span>
+</div>
+</div>
+<p class="copyright">© 2026 shizuki-studio</p>
+</footer>
 <script>
-  const publishDate = new Date("2026-09-13T09:00:00+09:00");
-  const now = new Date();
-
-  if (now < publishDate) {
-    document.body.innerHTML = `
-      <main style="
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        padding: 40px;
-        text-align: center;
-        font-family: sans-serif;
-      ">
-        <div>
-          <p style="
-            margin-bottom: 16px;
-            font-size: 13px;
-            letter-spacing: .12em;
-            color: #8aaebe;
-          ">
-            COMING SOON
-          </p>
-
-          <h1 style="
-            margin-bottom: 20px;
-            color: #596775;
-          ">
-            この記事はまだ公開されていません。
-          </h1>
-
-          <p style="
-            margin-bottom: 30px;
-            color: rgba(89, 103, 117, .68);
-          ">
-            公開予定：2026年9月13日 9:00
-          </p>
-
-          <p>
-            <a
-              href="index.html"
-              style="
-                color: #8aaebe;
-                text-decoration: none;
-              "
-            >
-              Articlesへ戻る →
-            </a>
-          </p>
-        </div>
-      </main>
-    `;
-  }
+(() => {
+ const isLocal = window.location.protocol === "file:";
+ const isDraft = false;
+ const publishDate = new Date("2026-09-13T09:00:00+09:00");
+ if (!isLocal && (isDraft || new Date() < publishDate)) {
+   document.body.innerHTML = `<main style="min-height:100vh;display:grid;place-items:center;padding:40px;text-align:center;font-family:sans-serif"><div><p style="margin-bottom:16px;font-size:13px;letter-spacing:.12em;color:#8aaebe">COMING SOON</p><h1 style="margin-bottom:20px;color:#596775">この記事はまだ公開されていません。</h1><p style="margin-bottom:30px;color:rgba(89,103,117,.68)">公開予定：2026.09.13</p><p><a href="index.html" style="color:#8aaebe;text-decoration:none">Articlesへ戻る →</a></p></div></main>`;
+ }
+})();
 </script>
-
 </body>
 </html>

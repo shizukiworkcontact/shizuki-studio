@@ -1658,6 +1658,154 @@ body {
   max-width: 850px;
 }
 
+/* 関連記事カード */
+
+.related-article {
+  margin: 36px 0;
+}
+
+.article-body .related-article-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 30px;
+  border: 1px solid rgba(138, 174, 190, 0.4);
+  border-radius: 18px;
+  background: #e9eef3;
+  box-shadow: 0 10px 30px rgba(89, 103, 117, 0.05);
+  color: #596775;
+  text-decoration: none;
+  transition: 0.25s;
+}
+
+.article-body .related-article-card:hover {
+  transform: translateY(-3px);
+  background: #e1e9f0;
+  border-color: #8aaebe;
+  box-shadow: 0 16px 35px rgba(89, 103, 117, 0.1);
+}
+
+.article-body .related-article-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #7899aa;
+  text-decoration: none;
+}
+
+.article-body .related-article-card strong {
+  display: block;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #596775;
+  text-decoration: underline;
+  text-decoration-color: #8aaebe;
+  text-underline-offset: 5px;
+}
+
+.article-body .related-article-description {
+  display: block;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #697786;
+  text-decoration: none;
+}
+
+.article-body .related-article-link {
+  align-self: flex-end;
+  font-size: 12px;
+  font-weight: 600;
+  color: #7899aa;
+  text-decoration: none;
+}
+
+
+/* 商品紹介カード */
+.product-showcase {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  padding: 28px;
+  margin: 36px 0;
+  background: #e9eef3;
+  border: 1px solid rgba(138,174,190,.4);
+  border-radius: 18px;
+  align-items: center;
+}
+
+.product-showcase-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.product-showcase-content {
+  min-width: 0;
+}
+
+.product-showcase-label {
+  display: block;
+  color: #789bab;
+  font-size: 12px;
+  letter-spacing: .08em;
+  margin-bottom: 10px;
+}
+
+.product-showcase-content h3 {
+  font-size: 20px;
+  color: #465968;
+  margin: 0 0 14px;
+}
+
+.product-showcase-content p {
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+
+.product-showcase-content ul {
+  padding-left: 20px;
+  margin-bottom: 22px;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.product-showcase-button {
+  display: inline-block;
+  padding: 13px 22px;
+  background: #8aaebe;
+  color: #fff !important;
+  text-decoration: none !important;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background .2s;
+}
+
+.product-showcase-button:hover {
+  background: #719bad;
+}
+
+/* スマートフォン表示 */
+@media (max-width: 700px) {
+  .product-showcase {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .product-showcase-content h3 {
+    font-size: 18px;
+  }
+
+  .product-showcase-button {
+    display: block;
+    text-align: center;
+  }
+}
+
+
 /* =========================
    Smartphone
 ========================= */
@@ -1916,3 +2064,13 @@ body {
   }
 
 }
+/* Article series navigation */
+.article-series{margin:64px 0 36px;padding:28px;border:1px solid #d7e4e9;border-radius:18px;background:#f8fcfd}
+.article-series-label{margin:0 0 18px;font-size:13px;font-weight:700;letter-spacing:.12em;color:#82aebe}
+.series-steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.series-step{padding:8px 12px;border-radius:999px;background:#fff;color:#596775;text-decoration:none;font-size:12px;border:1px solid #d7e4e9}
+.series-step.is-current{background:#b5d9e8;border-color:#b5d9e8;color:#425762;font-weight:700}
+.series-prev-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.series-prev-next a{display:block;padding:14px 16px;border-radius:12px;background:#fff;text-decoration:none;color:#596775;font-size:12px;line-height:1.7}
+.series-prev-next strong{font-size:13px}
+@media(max-width:700px){.article-series{padding:22px 18px}.series-prev-next{grid-template-columns:1fr}}

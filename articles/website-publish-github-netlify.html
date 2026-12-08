@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>初心者向け｜作ったWebサイトを無料で公開する方法【GitHub・Netlify編】 | shizuki-studio</title>
+<meta name="description" content="初心者向けにHTML・CSSで作ったWebサイトを無料で公開する方法を解説。GitHubにファイルを保存し、Netlifyと連携してサイトを公開するまでを紹介します。">
+<meta property="og:title" content="初心者向け｜作ったWebサイトを無料で公開する方法【GitHub・Netlify編】 | shizuki-studio">
+<meta property="og:description" content="初心者向けにHTML・CSSで作ったWebサイトを無料で公開する方法を解説。GitHubにファイルを保存し、Netlifyと連携してサイトを公開するまでを紹介します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shizuki-studio.netlify.app/articles/website-publish-github-netlify.html">
+<meta property="og:image" content="https://shizuki-studio.netlify.app/images/ogp.png">
+<meta property="og:site_name" content="shizuki-studio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="canonical" href="https://shizuki-studio.netlify.app/articles/website-publish-github-netlify.html">
+</head>
+<body>
+<header class="header">
+<a class="logo" href="../index.html">
+<img alt="" class="logo-icon" src="../images/studio-icon.png"/>
+<div class="logo-text">
+<span class="logo-main">shizuki-studio</span>
+<span class="logo-sub">DIGITAL PRODUCT STUDIO</span>
+</div>
+</a>
+<nav class="nav">
+<a href="../index.html#products">Products</a>
+<a href="index.html">Articles</a>
+<a href="../index.html#about">About</a>
+<a class="nav-contact" href="../index.html#contact">Contact</a>
+</nav>
+</header>
+<main class="article-page"><article class="article">
+<header class="article-header">
+<div class="article-meta"><span>WEB</span><time datetime="2026-10-31">2026.10.31</time></div>
+<h1>初心者向け｜作ったWebサイトを無料で公開する方法【GitHub・Netlify編】</h1>
+<p class="article-lead">パソコンに保存したHTML・CSSのWebサイトを、GitHubとNetlifyを使ってインターネット上に公開する流れを紹介します。</p>
+<div class="article-summary"><p class="article-summary-title">この記事でわかること</p><ul><li><a href="#overview">GitHubとNetlifyとは？</a></li><li><a href="#prepare">公開するファイルを準備する</a></li><li><a href="#github">1. GitHubにWebサイトを保存する</a></li><li><a href="#netlify">2. NetlifyでWebサイトを公開する</a></li><li><a href="#verify">3. 公開されたサイトを確認する</a></li><li><a href="#update">4. Webサイトを更新するには？</a></li><li><a href="#trouble">公開できないときに確認すること</a></li><li><a href="#complete">これでWebサイト制作から公開まで完成</a></li></ul></div>
+</header>
+<div class="article-body">
+<h2 id="overview">GitHubとNetlifyとは？</h2>
+
+<p>GitHubはWebサイトのファイルを保存・管理できるサービス、Netlifyはそのファイルを使ってWebサイトを公開できるサービスです。</p>
+
+<p><strong>パソコン → GitHub → Netlify → 公開されたWebサイト</strong> の順番で進めます。GitHubに保存しただけでは、今回の方法ではまだサイトは公開されません。Netlifyとの連携が必要です。</p>
+
+<p>小規模な静的サイトは無料プランの範囲で公開できます。ただし利用上限や料金体系は変更されることがあります。登録時に無料プランの条件を確認してください。独自ドメインの取得には別途費用がかかる場合があります。</p>
+
+<h2 id="prepare">公開するファイルを準備する</h2>
+
+<p>これまでのHTML編・CSS編で作ったファイルを一つのフォルダにまとめます。例えば次のような構成です。</p>
+
+<pre><code>sample-portfolio/
+├── index.html
+├── style.css
+└── images/
+    └── work01.jpg</code></pre>
+
+<p>画像名は実際のファイル名に合わせましょう。HTML内の画像パスが images/work01.jpg なら、同じ場所に同じ名前の画像が必要です。大文字と小文字も区別されます。</p>
+
+<p>公開したくない個人情報、パスワード、APIキーなどは含めないでください。公開前には<a href="portfolio-site-checklist.html">公開前チェックリスト</a>も確認しましょう。</p>
+
+<h2 id="github">1. GitHubにWebサイトを保存する</h2>
+
+<p><a href="https://github.com/" rel="noopener noreferrer" target="_blank">GitHub公式サイト</a>を開き、アカウントを作成します。メール認証など、画面の案内に従って登録してください。</p>
+
+<h3>新しいリポジトリを作る</h3>
+
+<p>リポジトリとは、サイトのファイルと変更履歴をまとめて管理する場所です。</p>
+
+<ol><li>GitHubにログインし、新規リポジトリ作成画面（New repository）を開きます。</li><li>Repository name に sample-portfolio などの名前を入力します。</li><li>公開範囲を選びます。Public は誰でもファイルを閲覧でき、Private は許可された人だけが閲覧できます。Netlifyとの連携には対象リポジトリへのアクセス許可が必要です。</li><li>Create repository を選択します。</li></ol>
+
+<h3>ファイルをアップロードする</h3>
+
+<ol><li>リポジトリの Add file → Upload files を選びます。空のリポジトリではファイルのアップロードを案内するリンクから進めます。</li><li>index.html、style.css、images フォルダなど、サイトに必要なファイルをアップロードします。</li><li>変更内容の説明を入力し、Commit changes を選択します。</li><li>リポジトリの一番上の階層に index.html があることを確認します。</li></ol>
+
+<p>Commit（コミット）とは、ファイルの変更を履歴として記録する操作です。アップロードしただけで終わらず、コミットまで行いましょう。</p>
+
+<h2 id="netlify">2. NetlifyでWebサイトを公開する</h2>
+
+<p><a href="https://www.netlify.com/" rel="noopener noreferrer" target="_blank">Netlify公式サイト</a>でアカウントを作成します。GitHubアカウントを使って登録する方法もあります。</p>
+
+<ol><li>管理画面から Add new project → Import an existing project に相当する項目を選びます。</li><li>GitHubを選択し、連携を許可します。</li><li>先ほど作った sample-portfolio リポジトリを選びます。表示されない場合はGitHub側の連携権限を確認してください。</li><li>デプロイ設定を確認し、公開を開始します。</li></ol>
+
+<h3>HTML・CSSサイトの設定例</h3>
+
+<p>index.html がリポジトリ直下にある、ビルド不要のサイトの場合です。</p>
+
+<ul><li>Branch to deploy：main（実際のブランチ名に合わせる）</li><li>Base directory：空欄</li><li>Build command：空欄</li><li>Publish directory：.（リポジトリ直下）</li></ul>
+
+<p>デプロイとは、ファイルをWeb上で閲覧できる状態にすることです。完了後、管理画面に表示される https://〜.netlify.app のURLからアクセスできます。画面の名称や配置はサービスの更新によって変わる場合があります。</p>
+
+<h2 id="verify">3. 公開されたサイトを確認する</h2>
+
+<p>パソコンとスマートフォンの両方で公開URLを開きましょう。</p>
+
+<ul><li>トップページが表示される</li><li>CSSが反映され、画像が表示される</li><li>ナビゲーションや外部リンクが動く</li><li>スマートフォンで横スクロールが発生しない</li><li>HTTPSでアクセスできる</li></ul>
+
+<p>自分のパソコン上だけでなく、公開URLで確認することが大切です。問題がなければSNSやプロフィールにURLを掲載できます。</p>
+
+<h2 id="update">4. Webサイトを更新するには？</h2>
+
+<ol><li>パソコンでHTMLやCSS、画像を修正します。</li><li>GitHubの同じリポジトリに変更したファイルをアップロードし、コミットします。</li><li>Netlifyのデプロイ画面で更新が完了するのを待ちます。</li><li>公開URLを開き、変更が反映されたことを確認します。</li></ol>
+
+<p>GitHubとの自動デプロイが有効であれば、公開対象ブランチの更新をきっかけにNetlifyが再デプロイします。通常は同じ公開URLを使い続けられます。</p>
+
+<h2 id="trouble">公開できないときに確認すること</h2>
+
+<h3>404エラーが表示される</h3>
+
+<p>公開ディレクトリの直下に index.html があるか確認します。サイトのフォルダを二重にアップロードしていないかも確認しましょう。</p>
+
+<h3>CSSや画像が表示されない</h3>
+
+<p>ファイルがGitHubに存在するか、相対パスやファイル名の大文字・小文字が一致しているかを確認します。パソコン固有のファイルパスは使わないようにしましょう。</p>
+
+<h3>変更が反映されない</h3>
+
+<p>コミット先のブランチとNetlifyの公開対象ブランチが一致しているか、最新のデプロイが成功しているかを確認します。成功している場合はブラウザを再読み込みしましょう。</p>
+
+<h3>デプロイに失敗する</h3>
+
+<p>Netlifyのデプロイログを開き、エラー内容と公開ディレクトリ、ビルド設定を確認します。</p>
+
+<p>詳しい操作や最新の画面については、<a href="https://docs.github.com/" rel="noopener noreferrer" target="_blank">GitHub公式ドキュメント</a>と<a href="https://docs.netlify.com/" rel="noopener noreferrer" target="_blank">Netlify公式ドキュメント</a>も参考にしてください。</p>
+
+<h2 id="complete">これでWebサイト制作から公開まで完成</h2>
+
+<p>内容を決め、HTML・CSSで制作し、スマートフォン対応と公開前チェックをして、最後にWebへ公開できました。</p>
+
+<p>公開後も作品やプロフィールを更新しながら、自分の活動と一緒にサイトを育てていきましょう。シリーズ全体を振り返りたい方は<a href="portfolio-site-howto.html">ポートフォリオサイトの作り方</a>へ戻って確認できます。</p>
+</div>
+<nav class="article-series" aria-label="ポートフォリオサイト制作シリーズ"><p class="article-series-label">ポートフォリオサイトを作る</p><div class="series-steps"><a class="series-step " href="portfolio-site-howto.html">全体像</a><a class="series-step " href="portfolio-site-content.html">内容・構成</a><a class="series-step " href="html-website-howto.html">HTML</a><a class="series-step " href="css-website-howto.html">CSS</a><a class="series-step " href="responsive-website-howto.html">スマホ対応</a><a class="series-step " href="portfolio-site-checklist.html">公開前チェック</a><a class="series-step is-current" href="website-publish-github-netlify.html">公開</a></div><div class="series-prev-next"><a href="portfolio-site-checklist.html">← 前の記事<br><strong>ポートフォリオサイトを公開する前に確認したいチェックリスト</strong></a></div></nav>
+<aside class="article-product">
+<div class="article-product-content">
+<p class="article-product-label">
+      PORTFOLIO TEMPLATE
+    </p>
+<h2>
+      すぐに使える<br/>
+      ポートフォリオテンプレート
+    </h2>
+<p>
+      shizuki-studioでは、HTMLとCSSを編集して使える
+      シンプルなポートフォリオサイトのテンプレートを販売しています。
+    </p>
+<a class="button" href="https://shizuki-studio.booth.pm/items/8751640" rel="noopener noreferrer" target="_blank">
+      商品を見る
+    </a>
+<p><a href="https://shizuki-studio.booth.pm/items/9321645">無料版テンプレートを試す</a></p></div>
+<div class="article-product-image">
+<img alt="shizuki-studio ポートフォリオテンプレート" src="../images/portfolio-template.png"/>
+</div>
+</aside>
+<div class="article-back"><a href="index.html">← Articlesへ戻る</a></div>
+</article></main>
+<footer class="footer">
+<div class="footer-brand">
+<img alt="" class="footer-logo-icon" src="../images/studio-icon.png"/>
+<div class="footer-logo-text">
+<span class="footer-logo-main">shizuki-studio</span>
+<span class="footer-logo-sub">DIGITAL PRODUCT STUDIO</span>
+</div>
+</div>
+<p class="copyright">© 2026 shizuki-studio</p>
+</footer>
+<script>
+(() => {
+ const isLocal = window.location.protocol === "file:";
+ const isDraft = false;
+ const publishDate = new Date("2026-10-31T09:00:00+09:00");
+ if (!isLocal && (isDraft || new Date() < publishDate)) {
+   document.body.innerHTML = `<main style="min-height:100vh;display:grid;place-items:center;padding:40px;text-align:center;font-family:sans-serif"><div><p style="margin-bottom:16px;font-size:13px;letter-spacing:.12em;color:#8aaebe">COMING SOON</p><h1 style="margin-bottom:20px;color:#596775">この記事はまだ公開されていません。</h1><p style="margin-bottom:30px;color:rgba(89,103,117,.68)">公開予定：2026.10.31</p><p><a href="index.html" style="color:#8aaebe;text-decoration:none">Articlesへ戻る →</a></p></div></main>`;
+ }
+})();
+</script>
+</body>
+</html>

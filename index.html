@@ -291,34 +291,55 @@
 
 
   <div class="home-article-list">
-
-    <a
-      href="articles/portfolio-site-howto.html"
-      class="home-article-card"
-      data-publish="2026-09-13T09:00:00+09:00"
-    >
-
-      <div class="home-article-meta">
-        <span>WEB</span>
-        <time datetime="2026-09-13">2026.09.13</time>
-      </div>
-
-      <h3>
-        個人で活動する人のための<br>
-        ポートフォリオサイトの作り方
-      </h3>
-
-      <p>
-        ポートフォリオサイトに載せたい内容やページ構成、
-        HTML・CSSでの制作から無料で公開するまでの流れを紹介します。
-      </p>
-
-      <span class="home-article-read">
-        Read Article →
-      </span>
-
-    </a>
-
+<a href="articles/website-publish-github-netlify.html" class="home-article-card" data-publish="2026-10-31T09:00:00+09:00">
+<div class="home-article-meta"><span>WEB</span><time datetime="2026-10-31">2026.10.31</time></div>
+<h3>初心者向け｜作ったWebサイトを無料で公開する方法【GitHub・Netlify編】</h3>
+<p>GitHubとNetlifyを使って、HTML・CSSで作ったWebサイトを無料で公開する方法を紹介します。</p>
+<span class="home-article-read">記事を読む →</span>
+</a>
+<a href="articles/portfolio-site-checklist.html" class="home-article-card" data-publish="2026-10-24T09:00:00+09:00">
+<div class="home-article-meta"><span>WEB</span><time datetime="2026-10-24">2026.10.24</time></div>
+<h3>ポートフォリオサイトを公開する前に確認したいチェックリスト</h3>
+<p>ポートフォリオサイトを公開する前に確認しておきたい内容・表示・リンクなどをまとめます。</p>
+<span class="home-article-read">記事を読む →</span>
+</a>
+<a href="articles/portfolio-site-content.html" class="home-article-card" data-publish="2026-10-17T09:00:00+09:00">
+<div class="home-article-meta"><span>WEB</span><time datetime="2026-10-17">2026.10.17</time></div>
+<h3>ポートフォリオサイトには何を載せる？個人クリエイター向け構成例</h3>
+<p>TOP・WORK・ABOUT・CONTACTを中心に、ポートフォリオサイトに載せたい内容と構成を紹介します。</p>
+<span class="home-article-read">記事を読む →</span>
+</a>
+<a href="articles/responsive-website-howto.html" class="home-article-card" data-publish="2026-10-10T09:00:00+09:00">
+<div class="home-article-meta"><span>WEB</span><time datetime="2026-10-10">2026.10.10</time></div>
+<h3>初心者向け｜Webサイトをスマホ対応する方法【その3：レスポンシブ編】</h3>
+<p>CSSのメディアクエリを使って、作ったWebサイトをスマートフォンでも見やすくします。</p>
+<span class="home-article-read">記事を読む →</span>
+</a>
+<a href="articles/css-website-howto.html" class="home-article-card" data-publish="2026-10-03T09:00:00+09:00">
+<div class="home-article-meta"><span>WEB</span><time datetime="2026-10-03">2026.10.03</time></div>
+<h3>初心者向け｜CSSで<br/>
+  Webサイトをデザインする方法<br/>
+  【その2：CSS編】</h3>
+<p>HTMLで作ったポートフォリオサイトにCSSを追加し、文字や色、余白、レイアウトを整える方法を解説します。</p>
+<span class="home-article-read">記事を読む →</span>
+</a>
+<a href="articles/html-website-howto.html" class="home-article-card" data-publish="2026-09-20T09:00:00+09:00">
+<div class="home-article-meta"><span>WEB</span><time datetime="2026-09-20">2026.09.20</time></div>
+<h3>初心者向け｜HTML・CSSで<br/>
+  Webサイトを作る方法<br/>
+  【その1：HTML編】</h3>
+<p>VS Codeを使ってHTMLでWebサイトを作る方法を、ポートフォリオサイトの制作を通して解説します。</p>
+<span class="home-article-read">記事を読む →</span>
+</a>
+<a href="articles/portfolio-site-howto.html" class="home-article-card" data-publish="2026-09-13T09:00:00+09:00">
+<div class="home-article-meta"><span>WEB</span><time datetime="2026-09-13">2026.09.13</time></div>
+<h3>個人で活動する人のためのポートフォリオサイトの作り方</h3>
+<p>個人で活動する人に向けて、ポートフォリオサイトに載せる内容や構成、HTML・CSSでの制作、スマホ対応、公開までの流れを詳しく紹介します。</p>
+<span class="home-article-read">記事を読む →</span>
+</a>
+<script>
+(() => { const cards=[...document.querySelectorAll('.home-article-card')]; const now=new Date(); let shown=false; cards.forEach(card=>{ const ok=new Date(card.dataset.publish)<=now; card.style.display=(!shown&&ok)?'':'none'; if(ok&&!shown) shown=true; }); })();
+</script>
   </div>
 
 </section>
