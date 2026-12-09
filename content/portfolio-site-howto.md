@@ -283,6 +283,15 @@ Instagram
 
 デザインや機能を増やす前に、まずこの基本的な情報が伝わる状態を作ることが大切です。
 
+<div class="related-article">
+<a class="related-article-card" href="../demos/portfolio/index.html" target="_blank" rel="noopener noreferrer">
+<span class="related-article-label">LIVE DEMO</span>
+<strong>ポートフォリオサイトの完成例</strong>
+<span class="related-article-description">shizuki-studioのポートフォリオサイトテンプレートのサンプルです。実際のデザインやページ構成をブラウザで確認できます。</span>
+<span class="related-article-link">デモサイトを見る ↗（別タブで開きます）</span>
+</a>
+</div>
+
 ## 9. 作り始める前に用意するもの {#preparation}
 
 構成が決まったら、Webサイト制作に必要なものを準備します。
