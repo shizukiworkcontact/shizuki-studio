@@ -589,4 +589,11 @@ shizuki-studioでは、個人で創作や制作活動を行う人に向けた、
 
 そして作品や活動が増えるたびに、ポートフォリオサイトも少しずつ育てていけば大丈夫です。
 
-<p><a href="portfolio-site-content.html">次に読む｜ポートフォリオサイトには何を載せる？個人クリエイター向け構成例 →</a></p>
+<div class="related-article">
+<a class="related-article-card" href="portfolio-site-content.html">
+<span class="related-article-label">次に読む</span>
+<strong>ポートフォリオサイトには何を載せる？個人クリエイター向け構成例</strong>
+<span class="related-article-description">プロフィールや作品紹介、お問い合わせなど、ポートフォリオサイトに必要な内容とページ構成を具体例とともに解説します。</span>
+<span class="related-article-link">記事を読む →</span>
+</a>
+</div>
