@@ -535,6 +535,8 @@ style.css を保存し、index.html をブラウザで開き直すか、ペー�
 
 変更前の値を控えておくと、元に戻すことも簡単です。小さな画面で横並びが窮屈になる場合は、次のレスポンシブ編で調整します。
 
+<div class="article-example"><p class="article-example-title">学習用サンプル｜CSS編</p><p>HTMLと基本のCSSが完成した状態です。 自分で書いたコードとの比較や、次のステップの準備に使えます。</p><p><a href="../downloads/sample-portfolio-css.zip" download="sample-portfolio-css.zip">CSS編の完成サンプルをダウンロード（ZIP）</a></p><p>ZIPを解凍し、sample-portfolioフォルダをVS Codeで開いてください。自分の作業ファイルは上書きせず、別の場所に保存しましょう。</p></div>
+
 ## まとめ・次のステップ {#summary}
 
 今回はHTMLで作ったページにCSSを追加し、パソコン向けのデザインを整えました。小さな画面での表示は次の記事で調整します。

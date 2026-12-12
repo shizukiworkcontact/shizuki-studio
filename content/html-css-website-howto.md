@@ -613,6 +613,8 @@ HTMLだけでも、見出しや文章、リンクなどの内容は ブラウザ
 
 表示に問題がなければ、HTML編はこれで完成です。
 
+<div class="article-example"><p class="article-example-title">学習用サンプル｜HTML編</p><p>HTMLのみ完成した状態。style.cssは空のファイルです。 自分で書いたコードとの比較や、次のステップの準備に使えます。</p><p><a href="../downloads/sample-portfolio-html.zip" download="sample-portfolio-html.zip">HTML編の完成サンプルをダウンロード（ZIP）</a></p><p>ZIPを解凍し、sample-portfolioフォルダをVS Codeで開いてください。自分の作業ファイルは上書きせず、別の場所に保存しましょう。</p></div>
+
 ## 次はCSSでデザインを整えよう {#next}
 
 ここまでで、HTMLを使ってポートフォリオサイトの 内容と基本的な構造を作ることができました。
