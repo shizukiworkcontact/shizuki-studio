@@ -138,24 +138,38 @@ SERIES = [
     ('website-publish-github-netlify','公開'),
 ]
 
-def series_nav(a, articles):
-    by_slug={x['slug']:x for x in articles}
-    slugs=[x[0] for x in SERIES]
+SERIES_TITLE = 'はじめてのポートフォリオサイト制作'
+
+def series_nav(a, articles, compact=False):
+    by_slug = {x['slug']: x for x in articles}
+    entries = [(slug, label) for slug, label in SERIES if slug in by_slug]
+    slugs = [slug for slug, _ in entries]
     if a['slug'] not in slugs: return ''
-    i=slugs.index(a['slug'])
-    prev=by_slug.get(slugs[i-1]) if i>0 else None
-    nxt=by_slug.get(slugs[i+1]) if i+1<len(slugs) else None
-    steps=''.join(f'<a class="series-step {"is-current" if slug==a["slug"] else ""}" href="{slug}.html">{esc(label)}</a>' for slug,label in SERIES)
-    pn=[]
-    if prev: pn.append(f'<a href="{prev["slug"]}.html">← 前の記事<br><strong>{esc(prev["title"])}</strong></a>')
-    if nxt: pn.append(f'<a href="{nxt["slug"]}.html">次の記事 →<br><strong>{esc(nxt["title"])}</strong></a>')
-    return f'<nav class="article-series" aria-label="ポートフォリオサイト制作シリーズ"><p class="article-series-label">ポートフォリオサイトを作る</p><div class="series-steps">{steps}</div><div class="series-prev-next">{"".join(pn)}</div></nav>'
+    i = slugs.index(a['slug'])
+    total = len(entries)
+    steps = []
+    for j, (slug, label) in enumerate(entries):
+        current = j == i
+        cls = 'series-step is-current' if current else 'series-step'
+        inner = f'<span class="series-number">{j+1:02d}</span><span>{esc(label)}</span>'
+        steps.append(f'<a class="{cls}" href="{esc(slug)}.html"'+(' aria-current="page"' if current else '')+f'>{inner}</a>')
+    heading = f'<div class="series-heading"><p class="article-series-label">{SERIES_TITLE}</p><span class="series-count">STEP {i+1:02d} / {total:02d}</span></div>'
+    pn = []
+    for j, label in ((i-1, '← 前の記事'), (i+1, '次の記事 →')):
+        if 0 <= j < total:
+            item = by_slug[slugs[j]]
+            pn.append(f'<a href="{esc(item["slug"])}.html"><span>{label}</span><strong>{esc(item["title"])}</strong></a>')
+    bottom = '' if compact else '<div class="series-prev-next">'+''.join(pn)+'</div>'
+    if not compact and i == total-1:
+        bottom += '<p class="series-finish">これで制作から公開までの全ステップが完了です。</p>'
+    cls = 'article-series series-compact' if compact else 'article-series'
+    return f'<nav class="{cls}" aria-label="{SERIES_TITLE}：'+('学習順' if compact else '前後の記事')+'">'+heading+'<div class="series-steps">'+''.join(steps)+'</div>'+bottom+'</nav>'
 
 def build():
     articles=load_articles(); tpl=(TEMPLATES/'article.html').read_text(encoding='utf-8'); product=(TEMPLATES/'product-cta.html').read_text(encoding='utf-8')
     for a in articles:
         page=tpl
-        repl={'{{HEAD}}':make_head(a),'{{CATEGORY}}':esc(a.get('category','WEB')),'{{DATE}}':esc(a['date']),'{{DATE_DISPLAY}}':esc(a['date'].replace('-','.')),'{{TITLE_HTML}}':a.get('title_html') or esc(a['title']),'{{LEAD}}':esc(a['lead']),'{{SUMMARY}}':summary_html(a),'{{BODY}}':markdown_to_html(a['_body']),'{{SERIES_NAV}}':series_nav(a,articles),'{{PRODUCT}}':product if a.get('product_cta',True) else '','{{PUBLISH_GUARD}}':guard(a)}
+        repl={'{{HEAD}}':make_head(a),'{{CATEGORY}}':esc(a.get('category','WEB')),'{{DATE}}':esc(a['date']),'{{DATE_DISPLAY}}':esc(a['date'].replace('-','.')),'{{TITLE_HTML}}':a.get('title_html') or esc(a['title']),'{{LEAD}}':esc(a['lead']),'{{SUMMARY}}':series_nav(a,articles,compact=True)+summary_html(a),'{{BODY}}':markdown_to_html(a['_body']),'{{SERIES_NAV}}':series_nav(a,articles),'{{PRODUCT}}':product if a.get('product_cta',True) else '','{{PUBLISH_GUARD}}':guard(a)}
         for k,v in repl.items(): page=page.replace(k,v)
         (ARTICLES/f"{a['slug']}.html").write_text(page,encoding='utf-8')
     visible=[a for a in articles if not a.get('draft')]
