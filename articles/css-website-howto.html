@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>初心者向け｜CSSでWebサイトをデザインする方法【その2：CSS編】 | shizuki-studio</title>
-<meta name="description" content="初心者向けに、HTMLで作ったWebサイトをCSSでデザインする方法を解説します。文字や色、余白、レイアウトを整えながら、ポートフォリオサイトを作りながら紹介します。">
+<meta name="description" content="初心者向けに、HTMLで作ったWebサイトをCSSでデザインする方法を解説します。文字サイズ・配色・余白・Flexbox・Gridの基本を、ポートフォリオサイトの完成コードとともに学べます。">
 <meta property="og:title" content="初心者向け｜CSSでWebサイトをデザインする方法【その2：CSS編】 | shizuki-studio">
 <meta property="og:description" content="HTMLで作ったポートフォリオサイトにCSSを追加し、文字や色、余白、レイアウトを整える方法を初心者向けに紹介します。">
 <meta property="og:type" content="article">
@@ -48,7 +48,7 @@
 <div class="article-body">
 <h2 id="sample-site">この記事で作るWebサイト</h2>
 
-<p>今回は、HTMLとCSSを使って、 シンプルな1ページのポートフォリオサイトを作ります。</p>
+<p>今回は、HTML編で作った1ページのポートフォリオサイトにCSSを追加します。この記事のゴールは、パソコン向けのデザインを完成させ、色・文字・余白を自分で調整できるようになることです。スマートフォン向けの調整は次の記事で行います。</p>
 
 <p>制作した作品を紹介する「Works」、 自分について紹介する「About」、 連絡先を掲載する「Contact」を用意して、 個人で活動する人が自分の作品や活動をまとめられるサイトにしていきます。</p>
 
@@ -76,15 +76,7 @@
 </div>
 </div>
 
-<p>最初に作品を掲載するWorksを配置することで、 サイトを訪れた人に「何を作っている人なのか」を伝え、 そのあとにAboutで制作者について知ってもらえる構成にしています。</p>
-
-<p>初めてサイトを訪れた人は、 まだ自分自身について詳しく知っているとは限りません。 そこで最初に作品や実績を見せることで、 「何を作っている人なのか」「どんな活動をしているのか」を すぐに伝えやすくなります。</p>
-
-<p>作品や活動に興味を持ってもらえたら、 そのあとにプロフィールを見てもらうことで、 制作者自身についても知ってもらうことができます。</p>
-
-<p>ただし、最適な順番はポートフォリオの目的によって変わります。 自分自身の経歴や専門性が重要な仕事であれば、 プロフィールを早い段階に置く方法もあります。 「サイトを訪れた人に、まず何を知ってほしいか」を考えて 順番を決めるのがおすすめです。</p>
-
-<p>作品数や情報量が増えてきたら、 WorksやProfileなどを別ページに分けても構いません。 まずは今ある情報をわかりやすく見せることを優先して、 必要になったときにページを増やしていきましょう。</p>
+<p>掲載する内容や順番を見直したい場合は、<a href="portfolio-site-content.html">ポートフォリオサイトには何を載せる？</a> を参考にしてください。今回はHTMLの構造を変えずに、見た目を整えていきます。</p>
 
 <h2 id="before-css">CSSを書く前に</h2>
 
@@ -93,6 +85,10 @@
 <p>まだHTMLを作成していない場合は、 先に<a href="html-website-howto.html">「その1：HTML編」</a>を参考に HTMLを完成させてください。</p>
 
 <p>HTML編で作成した「sample-portfolio」フォルダをVS Codeで開き、 「style.css」を編集していきます。</p>
+
+<div class="article-example"><p class="article-example-title">作業するファイル</p><div class="article-file-tree"><span>sample-portfolio/</span><span>├── index.html（HTML編で完成）</span><span>├── style.css（今回編集）</span><span>└── images/</span></div></div>
+
+<p>以下のコードは、説明用の短い例を除き、style.css の末尾に順番に追加します。各段階で保存し、ブラウザを再読み込みすると変化を確認できます。</p>
 
 <h2 id="write-css">1. CSSでWebサイトをデザインする</h2>
 
@@ -103,6 +99,10 @@
 }</code></pre>
 
 <p>h1 がセレクター、font-size がプロパティ、32px が値です。クラス名を指定するときは .hero のように先頭にピリオドを付けます。HTML編で設定した class と対応させて書いていきましょう。</p>
+
+<div class="article-example"><p class="article-example-title">CSSの基本ルール</p><ul><li>セレクター：どの要素に適用するか</li><li>プロパティ：何を変更するか</li><li>値：どのように変更するか</li></ul><p>波括弧の中に「プロパティ: 値;」を書きます。複数の設定はセミコロンで区切ります。</p></div>
+
+<p>上の h1 のコードは説明用です。style.css に追加する必要はありません。</p>
 
 <p>HTMLの head にある <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> がCSSを読み込む設定です。index.html と style.css は同じフォルダに置いてください。</p>
 
@@ -172,7 +172,7 @@ a {
 
 <p>Headerでは「justify-content: space-between;」を使って、 左側にサイト名、右側にナビゲーションが配置されるようにしています。</p>
 
-<p>「gap」では、Works・About・Contactの間隔を調整しています。</p>
+<p>「gap」では、Works・About・Contactの間隔を調整しています。align-items: center は横並びの要素の高さ方向の位置を揃えます。Flexboxは、このように一方向に要素を並べたいときに便利です。</p>
 
 <h3>Heroを整える</h3>
 
@@ -228,6 +228,8 @@ a {
 <p>Heroには「min-height」を設定して高さを確保し、 「display: flex;」と「justify-content: center;」を使って 内容が縦方向の中央付近に配置されるようにしています。</p>
 
 <p>「padding」ではHeroの内側に余白を作り、 「background」では背景色を設定しています。</p>
+
+<div class="article-example"><p class="article-example-title">余白の使い分け</p><ul><li>padding：枠の内側と内容の間の余白</li><li>margin：要素の外側の余白</li><li>gap：FlexboxやGridで並べた要素同士の間隔</li></ul><p>padding: 80px 10%; は上下80px、左右は親要素の幅の10%を指定しています。</p></div>
 
 <p>見出しには文字サイズや行間を設定し、 「button」ではリンクに余白や枠線を付けることで ボタンのようなデザインにしています。</p>
 
@@ -296,7 +298,7 @@ a {
 
 <p>「display: grid;」を使うと、 複数の要素を行や列に並べることができます。</p>
 
-<p>今回は「grid-template-columns: repeat(2, 1fr);」を指定して、 2つの作品カードが同じ幅で横に並ぶようにしています。 「gap」では、カード同士の間隔を設定しています。</p>
+<p>今回は「grid-template-columns: repeat(2, 1fr);」を指定して、 2つの作品カードが同じ幅で横に並ぶようにしています。 「gap」では、カード同士の間隔を設定しています。1fr は利用できる空間を分ける単位です。Flexboxが主に一方向の配置に向くのに対し、Gridは行と列を使った配置に向いています。</p>
 
 <p>「work-image」は、今回は作品画像の代わりになるエリアです。 「aspect-ratio」を使って横と縦の比率を指定しています。</p>
 
@@ -539,13 +541,19 @@ a {
 
 <div class="article-checklist"><p class="article-checklist-title">CSSが反映されないとき</p><ul><li>style.css を保存したか</li><li>index.html と style.css が同じフォルダにあるか</li><li>link タグの href とファイル名が一致しているか</li><li>クラス名のスペルやピリオド、波括弧が正しいか</li></ul></div>
 
-<p>色を変更するなら background や color、余白を変更するなら padding や margin の値を少しずつ変えてみましょう。padding は要素の内側、margin は外側の余白です。</p>
+<h3>自分好みのデザインに変更してみよう</h3>
+
+<p>完成した style.css の既存の値を一つずつ変更して、保存・再読み込みしてみましょう。</p>
+
+<div class="article-example"><p class="article-example-title">変更してみるポイント</p><ul><li>Heroの背景色：.hero の background</li><li>見出しの大きさ：.hero h1 の font-size</li><li>セクションの余白：.section の padding</li><li>カードの角の丸み：.work-card の border-radius</li><li>カードの間隔：.works-grid の gap</li></ul><p>色は #eaf5f9 のような16進数のカラーコードで指定できます。文字色と背景色のコントラストにも注意しましょう。</p></div>
+
+<p>変更前の値を控えておくと、元に戻すことも簡単です。小さな画面で横並びが窮屈になる場合は、次のレスポンシブ編で調整します。</p>
 
 <h2 id="summary">まとめ・次のステップ</h2>
 
 <p>今回はHTMLで作ったページにCSSを追加し、パソコン向けのデザインを整えました。小さな画面での表示は次の記事で調整します。</p>
 
-<p><a href="responsive-website-howto.html">初心者向け｜Webサイトをスマホ対応する方法【その3：レスポンシブ編】</a></p>
+<p>次のレスポンシブ編では、今回の style.css を引き続き使用します。ファイルをそのまま保存しておきましょう。</p>
 
 <h2 id="portfolio-template">自分で作るのが難しいときは</h2>
 
@@ -560,6 +568,8 @@ a {
 <p>shizuki-studioでは、 HTMLとCSSで作られたポートフォリオサイトのテンプレートを 用意しています。</p>
 
 <p>ファイルの編集方法からWeb上に公開するまでの手順をまとめた 説明書も付属しているため、 初めて自分のWebサイトを作る方にも使っていただけます。</p>
+
+<p>まず試してみたい方は、<a href="https://shizuki-studio.booth.pm/items/9321645">無料版ポートフォリオテンプレート</a> も利用できます。</p>
 
 <p>自分の活動をまとめる場所がほしいと思ったら、 まずは小さなサイトから作ってみてください。 作品や活動と一緒に少しずつ更新していけば、 自分らしいポートフォリオサイトに育てていくことができます。</p>
 </div>
