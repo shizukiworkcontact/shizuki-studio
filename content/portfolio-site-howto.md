@@ -549,35 +549,28 @@ shizuki-studioでは、個人で創作や制作活動を行う人に向けた、
 
 ### 無料版と有料版の選び方
 
-<ul><li><strong>無料版（0円）</strong>：まずテンプレートを試して、編集方法や使い心地を確認したい方へ。PDFガイド付きです。</li><li><strong>有料版（1,000円）</strong>：3色のデザインから選びたい方や、制作・公開ガイドを参考にサイトを整えたい方へ。</li></ul>
+自分の制作スタイルに合わせて、テンプレートをお選びいただけます。
 
-まずは<a href="https://shizuki-studio.booth.pm/items/9321645">無料テンプレート</a>から始めてみても構いません。収録内容や利用条件は、それぞれの商品ページでご確認ください。
+<div class="template-choices">
+<div class="template-choice">
+<span class="template-choice-label">FREE VERSION</span>
+<h4>無料版テンプレート</h4>
+<p class="template-choice-price">¥0</p>
+<p>まずはテンプレートを使ってみたい方へ。</p>
+<ul><li>HTML・CSSテンプレート</li><li>プロフィール・作品情報の編集</li><li>PDFガイド付き</li></ul>
+<a class="template-choice-link" href="https://shizuki-studio.booth.pm/items/9321645" target="_blank" rel="noopener noreferrer">無料版を見る →</a>
+</div>
+<div class="template-choice template-choice-paid">
+<span class="template-choice-label">STANDARD VERSION</span>
+<h4>有料版テンプレート</h4>
+<p class="template-choice-price">¥1,000</p>
+<p>自分らしいサイトをしっかり作りたい方へ。</p>
+<ul><li>HTML・CSSテンプレート</li><li>3色のデザインから選べる</li><li>制作・公開ガイド付き</li></ul>
+<a class="template-choice-link" href="https://shizuki-studio.booth.pm/items/8751640" target="_blank" rel="noopener noreferrer">有料版を見る →</a>
+</div>
+</div>
 
-<div class="product-showcase">
-<div class="product-showcase-image">
-<img alt="ポートフォリオサイトテンプレートのプレビュー" loading="lazy" src="../images/portfolio-template.png"/>
-</div>
-<div class="product-showcase-content">
-<span class="product-showcase-label">
-      shizuki-studio | WEB TEMPLATE
-    </span>
-<h3>ポートフォリオサイトテンプレート</h3>
-<p>
-      作品や活動を、自分らしく紹介するための
-      ポートフォリオサイトテンプレート。
-      用意されたデザインをもとに、
-      自分だけのWebサイトを作り始められます。
-    </p>
-<ul>
-<li>基本的なデザインが用意されている</li>
-<li>プロフィールや作品情報を編集できる</li>
-<li>HTML・CSSを学びながらカスタマイズできる</li>
-</ul>
-<a class="product-showcase-button" href="https://shizuki-studio.booth.pm/items/8751640" rel="noopener noreferrer" target="_blank">
-      有料版（1,000円）の詳細を見る →
-    </a><p><a href="https://shizuki-studio.booth.pm/items/9321645" rel="noopener noreferrer" target="_blank">無料版のテンプレートを見る →</a></p>
-</div>
-</div>
+収録内容や利用条件は、それぞれの商品ページでご確認ください。
 
 ## 17. まとめ {#summary}
 
