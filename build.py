@@ -140,20 +140,41 @@ SERIES = [
 
 SERIES_TITLE = 'はじめてのポートフォリオサイト制作'
 
+def series_groups(articles):
+    groups = {}
+    legacy = {slug: (i, label) for i, (slug, label) in enumerate(SERIES, 1)}
+    for a in articles:
+        if a.get('draft'): continue
+        key = a.get('series') or ('portfolio' if a['slug'] in legacy else '')
+        if not key: continue
+        default_step, default_label = legacy.get(a['slug'], (None, a['title']))
+        step = a.get('series_step') or default_step
+        if not isinstance(step, int) or step < 1:
+            raise ValueError(f"{a['slug']}: series_step must be a positive integer")
+        title = a.get('series_title') or (SERIES_TITLE if key == 'portfolio' else key)
+        group = groups.setdefault(key, {'title': title, 'items': []})
+        if group['title'] != title: raise ValueError(f'{key}: inconsistent series_title')
+        if any(x[0] == step for x in group['items']): raise ValueError(f'{key}: duplicate series_step {step}')
+        group['items'].append((step, a.get('series_label') or default_label, a))
+    for g in groups.values(): g['items'].sort(key=lambda x:x[0])
+    return dict(sorted(groups.items(), key=lambda x:(x[0]!='portfolio', x[0])))
+
+
 def series_nav(a, articles, compact=False):
-    by_slug = {x['slug']: x for x in articles}
-    entries = [(slug, label) for slug, label in SERIES if slug in by_slug]
+    group = next((g for g in series_groups(articles).values() if any(x[2]['slug']==a['slug'] for x in g['items'])), None)
+    if not group: return ''
+    items = group['items']; title = group['title']
+    by_slug = {x[2]['slug']:x[2] for x in items}
+    entries = [(x[2]['slug'], x[1]) for x in items]
     slugs = [slug for slug, _ in entries]
-    if a['slug'] not in slugs: return ''
-    i = slugs.index(a['slug'])
-    total = len(entries)
+    i = slugs.index(a['slug']); total = len(entries)
     steps = []
     for j, (slug, label) in enumerate(entries):
         current = j == i
         cls = 'series-step is-current' if current else 'series-step'
-        inner = f'<span class="series-number">{j+1:02d}</span><span>{esc(label)}</span>'
+        inner = f'<span class="series-number">{items[j][0]:02d}</span><span>{esc(label)}</span>'
         steps.append(f'<a class="{cls}" href="{esc(slug)}.html"'+(' aria-current="page"' if current else '')+f'>{inner}</a>')
-    heading = f'<div class="series-heading"><p class="article-series-label">{SERIES_TITLE}</p><span class="series-count">STEP {i+1:02d} / {total:02d}</span></div>'
+    heading = f'<div class="series-heading"><p class="article-series-label">{esc(title)}</p><span class="series-count">STEP {items[i][0]:02d} / {total:02d}</span></div>'
     pn = []
     for j, label in ((i-1, '← 前の記事'), (i+1, '次の記事 →')):
         if 0 <= j < total:
@@ -161,9 +182,9 @@ def series_nav(a, articles, compact=False):
             pn.append(f'<a href="{esc(item["slug"])}.html"><span>{label}</span><strong>{esc(item["title"])}</strong></a>')
     bottom = '' if compact else '<div class="series-prev-next">'+''.join(pn)+'</div>'
     if not compact and i == total-1:
-        bottom += '<p class="series-finish">これで制作から公開までの全ステップが完了です。</p>'
+        bottom += '<p class="series-finish">これでシリーズの全ステップが完了です。</p>'
     cls = 'article-series series-compact' if compact else 'article-series'
-    return f'<nav class="{cls}" aria-label="{SERIES_TITLE}：'+('学習順' if compact else '前後の記事')+'">'+heading+'<div class="series-steps">'+''.join(steps)+'</div>'+bottom+'</nav>'
+    return f'<nav class="{cls}" aria-label="{esc(title)}：'+('学習順' if compact else '前後の記事')+'">'+heading+'<div class="series-steps">'+''.join(steps)+'</div>'+bottom+'</nav>'
 
 def build():
     articles=load_articles(); tpl=(TEMPLATES/'article.html').read_text(encoding='utf-8'); product=(TEMPLATES/'product-cta.html').read_text(encoding='utf-8')
@@ -173,11 +194,19 @@ def build():
         for k,v in repl.items(): page=page.replace(k,v)
         (ARTICLES/f"{a['slug']}.html").write_text(page,encoding='utf-8')
     visible=[a for a in articles if not a.get('draft')]
-    by_slug={a['slug']:a for a in visible}
-    series_cards='\n'.join(card(by_slug[slug],step=i) for i,(slug,_) in enumerate(SERIES,1) if slug in by_slug)
-    others=[a for a in visible if a['slug'] not in dict(SERIES)]
-    other_html='<section class="series-intro"><h2>その他の記事</h2></section><section class="articles-list">'+'\n'.join(card(a) for a in others)+'</section>' if others else ''
-    idx=(TEMPLATES/'articles-index.html').read_text(encoding='utf-8').replace('{{ARTICLE_CARDS}}',series_cards).replace('{{OTHER_ARTICLES}}',other_html)
+    groups=series_groups(visible)
+    sections=[]; used=set()
+    for n,(key,g) in enumerate(groups.items(),1):
+        rows=[]
+        for step,label,a in g['items']:
+            used.add(a['slug'])
+            rows.append(f'<a class="library-row" data-publish="{esc(a["publish_at"])}" href="{esc(a["slug"])}.html"><span class="library-step">{step:02d}</span><span class="library-row-text"><strong>{esc(a["title"])}</strong><span>{esc(a["card_description"])}</span></span><span class="library-arrow" aria-hidden="true">→</span></a>')
+        desc='企画から制作、公開まで。初めての方はSTEP 01から順番に読み進めてみてください。' if key=='portfolio' else '順番に読み進められる記事シリーズです。'
+        extra=' · 初心者向け · 学習用サンプル付き' if key=='portfolio' else ''
+        sections.append(f'<section class="library-series" aria-labelledby="library-{n}"><p class="library-kicker">SERIES {n:02d}</p><h2 id="library-{n}">{esc(g["title"])}</h2><p class="library-description">{esc(desc)}</p><p class="library-meta"><span class="library-count">全{len(rows)}記事</span>{extra}</p><div class="library-rows">{"".join(rows)}</div></section>')
+    others=[a for a in visible if a['slug'] not in used]
+    if others: sections.append('<section class="library-series"><h2>その他の記事</h2><div class="library-other">'+'\n'.join(card(a) for a in others)+'</div></section>')
+    idx=(TEMPLATES/'articles-index.html').read_text(encoding='utf-8').replace('{{ARTICLE_LIBRARY}}','\n'.join(sections))
     (ARTICLES/'index.html').write_text(idx,encoding='utf-8')
     home=(TEMPLATES/'home.html').read_text(encoding='utf-8').replace('{{HOME_ARTICLES}}','\n'.join(card(a,True) for a in visible)+'''\n<script>\n(() => { const cards=[...document.querySelectorAll('.home-article-card')]; const now=new Date(); let shown=false; cards.forEach(card=>{ const ok=new Date(card.dataset.publish)<=now; card.style.display=(!shown&&ok)?'':'none'; if(ok&&!shown) shown=true; }); })();\n</script>''')
     (ROOT/'index.html').write_text(home,encoding='utf-8')

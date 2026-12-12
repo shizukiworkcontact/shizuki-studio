@@ -2093,3 +2093,23 @@ body {
 .series-finish { font-size:13px; line-height:1.8; margin:16px 0 0; }
 @media(max-width:700px) { .series-steps { grid-template-columns:repeat(4,minmax(0,1fr)); } }
 @media(max-width:360px) { .series-steps { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
+/* Article library */
+.articles-page .articles-hero,.article-library,.articles-page .series-resources{width:min(88%,1000px);margin:0 auto;padding-left:0;padding-right:0}
+.articles-page .articles-hero{padding-bottom:40px}
+.article-library{display:grid;gap:28px;padding-bottom:40px}
+.library-series{padding:32px;border:1px solid #d4e2e9;border-radius:22px;background:linear-gradient(145deg,#eaf2f7,#f8fafc);min-width:0}
+.library-series[hidden]{display:none}
+.library-kicker{font-size:12px;letter-spacing:.16em;color:#506f80;font-weight:600;margin:0 0 12px}
+.library-series h2{font-size:clamp(21px,3vw,29px);line-height:1.5;margin:0 0 12px}
+.library-description,.library-meta{font-size:14px;line-height:1.8;color:#596775}
+.library-rows,.library-other{display:grid;gap:10px;margin-top:22px}
+.library-row{display:grid;grid-template-columns:36px minmax(0,1fr) 20px;align-items:center;gap:14px;padding:18px;background:#fff;border:1px solid #d4e2e9;border-radius:12px;color:#596775;text-decoration:none;transition:background .2s,border-color .2s}
+.library-row:hover{background:#f5fafc;border-color:#8aaebe}
+.library-row:focus-visible{outline:2px solid #506f80;outline-offset:3px}
+.library-step,.library-arrow{color:#506f80;font-size:14px;font-weight:600}
+.library-row-text{display:grid;gap:5px;overflow-wrap:anywhere;line-height:1.6}
+.library-row-text strong{font-size:15px}.library-row-text>span{font-size:13px}
+.library-other .article-card{max-width:none;width:100%}
+.articles-page .series-resources{padding-bottom:70px}.series-resources h2{font-size:22px}.series-resources p{line-height:1.8}.series-resource-links{display:flex;flex-wrap:wrap;gap:16px}.series-resource-links a{color:#506f80;text-underline-offset:4px}
+@media(max-width:700px){.library-series{padding:20px 14px}.library-row{padding:14px 10px;grid-template-columns:25px minmax(0,1fr) 16px;gap:8px}.library-row-text strong{font-size:14px}.library-row-text>span{font-size:12px}.articles-page .articles-hero{padding-bottom:28px}}
