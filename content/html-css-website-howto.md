@@ -7,14 +7,16 @@ date: "2026-09-20"
 publish_at: "2026-09-20T09:00:00+09:00"
 draft: false
 card_description: "VS Codeを使ってHTMLでWebサイトを作る方法を、ポートフォリオサイトの制作を通して解説します。"
-lead: "HTMLを使えば、Webサイトに表示する文章や見出し、\n  リンクなどの内容を自分で作ることができます。\n  この記事では、初めてWebサイトを作る方に向けて、\n  Visual Studio Code（VS Code）を使いながら、\n  シンプルなポートフォリオサイトのHTMLを実際に作っていきます。"
-seo_title: "初心者向け｜HTMLでWebサイトを作る方法【その1：HTML編】"
-seo_description: "初心者向けに、VS Codeを使ってHTMLでWebサイトを作る方法を解説します。シンプルなポートフォリオサイトを実際に作りながら、HTMLの基本を学べます。"
+lead: "VS Codeを使って、1ページのポートフォリオサイトをHTMLで作ります。ファイルの準備からコードの入力、ブラウザでの確認まで、初めての方でも順番に進められるように解説します。"
+seo_title: "HTMLでWebサイトを作る方法｜初心者向けポートフォリオ制作・コード付き"
+seo_description: "HTML初心者向けに、VS Codeの準備、index.htmlの作成、見出し・リンク・作品紹介の書き方、ブラウザでの確認まで完成コード付きで解説します。"
 og_description: "VS Codeを使ってHTMLでWebサイトを作る方法を、初心者向けに実際のコードと一緒に紹介します。"
 summary_title: "この記事でわかること"
 summary: [{"text": "この記事で作るWebサイト", "href": "#sample-site"}, {"text": "1. Webサイトを作るために必要なもの", "href": "#what-you-need"}, {"text": "2. VS Codeを準備する", "href": "#vscode"}, {"text": "3. Webサイト用のフォルダを作る", "href": "#create-folder"}, {"text": "4. HTMLを書いてWebページを作る", "href": "#write-html"}, {"text": "5. HTMLで作ったページを確認する", "href": "#browser-check"}, {"text": "次はCSSでデザインを整えよう", "href": "#next"}, {"text": "自分で作るのが難しいときは", "href": "#portfolio-template"}]
 product_cta: true
 ---
+
+前の記事「[ポートフォリオサイトには何を載せる？](portfolio-site-content.html)」で整理した内容を、今回はHTMLで形にします。まだ内容が決まっていない場合は、架空のクリエイターmioのサンプルをそのまま使って進めましょう。
 
 ## この記事で作るWebサイト {#sample-site}
 
@@ -81,6 +83,8 @@ WebサイトのコードをVS Codeで編集し、 作ったページをChromeや
 
 記事内のコードはコピー＆ペーストして使うことができるので、 コードをすべて自分で入力する必要はありません。 まずはコードをコピーして実際に表示してみながら、 少しずつHTMLの仕組みを知っていきましょう。
 
+HTMLはページの構造、CSSは見た目を担当します。今回はHTMLだけを完成させます。サーバーの契約や公開作業はまだ必要ありません。
+
 ## 2. VS Codeを準備する {#vscode}
 
 Webサイトのコードを書くために、 今回はVisual Studio Code（VS Code）というコードエディターを使用します。
@@ -135,6 +139,8 @@ Windowsの場合は、VS Codeの画面上部にある 「File」→「Open Folde
 
 <p>ファイル名は半角英数字で入力します。<code>index.html.txt</code> になっていないか確認してください。今回は <code>style.css</code> は空のままで大丈夫です。</p>
 
+ファイルを作るときは、エクスプローラーで一番上のフォルダを選んでください。3つが同じ階層にあることを確認しましょう。日本語表示の場合は「File」が「ファイル」、「Open Folder」が「フォルダーを開く」と表示されます。
+
 ### index.html
 
 Webページの内容や構造を書くためのファイルです。 このファイルに見出しや文章、リンクなどを書いていきます。
@@ -159,7 +165,7 @@ VS Codeで「index.html」を開いて、 次のコードを入力してみま�
 
 まずは、Webページの土台になるHTMLを書きます。 「index.html」に次のコードを入力してください。
 
-```
+```html
 <!DOCTYPE html>
 <html lang="ja">
 
@@ -187,11 +193,17 @@ HTMLでは、基本的に「< >」で囲まれた 「タグ」を使ってペー
 
 今の段階ですべてのタグの意味を覚える必要はありません。 実際にページを作りながら、 少しずつHTMLの構造を確認していきましょう。
 
+<div class="article-example"><p class="article-example-title">基本設定の役割</p><ul><li><code>DOCTYPE</code>：HTML文書であることを宣言する</li><li><code>lang="ja"</code>：ページの言語を日本語に設定する</li><li><code>charset="UTF-8"</code>：文字コードを指定する</li><li><code>viewport</code>：端末の画面幅に合わせるための基本設定</li><li><code>title</code>：ブラウザのタブなどに表示するページ名</li></ul></div>
+
 ### タグと属性の基本
 
 <p>例えば <code>&lt;p&gt;こんにちは&lt;/p&gt;</code> は段落を表します。開始タグと終了タグの間に文章を書きます。ただし、<code>meta</code> や <code>link</code> のように終了タグが不要な要素もあります。</p>
 
 <p><code>class</code> はCSSでデザインを指定するときに使う名前、<code>id</code> はページ内の特定の場所を識別する名前です。<code>href="#works"</code> のリンクは <code>id="works"</code> の要素へ移動します。次のCSS編でも同じ名前を使うので、サンプルの名前はそのままにしておきましょう。</p>
+
+<div class="article-example"><p class="article-example-title">よく使うHTML要素</p><ul><li><code>h1</code>：ページの主見出し</li><li><code>h2</code>：各セクションの見出し</li><li><code>h3</code>：作品などの小見出し</li><li><code>p</code>：段落</li><li><code>a</code>：リンク（hrefで移動先を指定）</li><li><code>div</code>：内容をまとめる汎用的な要素</li><li><code>br</code>：改行</li></ul></div>
+
+見出しの番号は文字の大きさではなく、内容の階層を表します。見た目は次のCSS編で調整します。
 
 ### HeaderとHeroを作る
 
@@ -199,7 +211,7 @@ HTMLでは、基本的に「< >」で囲まれた 「タグ」を使ってペー
 
 先ほど作ったHTMLの「<body>」と「</body>」の間に、 次のコードを追加してください。
 
-```
+```html
 <header class="header">
 
   <a href="#" class="logo">
@@ -247,13 +259,15 @@ HTMLでは、基本的に「< >」で囲まれた 「タグ」を使ってペー
 
 最初に表示されるHeroには、 サイトを訪れた人に「何をしている人なのか」が伝わるように、 簡単な活動内容とWORKへのリンクを配置しています。
 
+これ以降は、すでにある終了タグを消さず、その直前にコードを追加します。コード全体を毎回置き換える必要はありません。
+
 ### WORKを作る
 
 次に、制作した作品を紹介するWORKを作ります。
 
 先ほど作ったHeroの「</section>」のあと、 「</main>」の前に次のコードを追加してください。
 
-```
+```html
 <section id="works" class="section works">
 
   <p class="section-label">WORK</p>
@@ -309,13 +323,21 @@ HTMLでは、基本的に「< >」で囲まれた 「タグ」を使ってペー
 
 今は作品画像の代わりに「WORK 01」「WORK 02」と表示しています。 自分のポートフォリオを作るときは、 あとから実際の作品画像に変更することもできます。
 
+自分の画像を使う場合は、画像をimagesフォルダに保存し、例えば次のように記述できます。ただし、今回は後続のCSS編と同じ構造で進めるため、完成コードでは文字のプレースホルダーを維持します。
+
+```html
+<img src="images/work01.png" alt="春のポストカードのデザイン">
+```
+
+ファイル名は実際の画像に合わせ、altには画像の内容を簡潔に書きましょう。
+
 ### ABOUTを作る
 
 次に、自分について紹介するABOUTを作ります。
 
 WORKの「</section>」のあと、 「</main>」の前に次のコードを追加してください。
 
-```
+```html
 <section id="about" class="section about">
 
   <p class="section-label">ABOUT</p>
@@ -347,7 +369,7 @@ ABOUTでは、名前や活動内容、 制作で大切にしていることな�
 
 ABOUTの「</section>」のあと、 「</main>」の前に次のコードを追加してください。
 
-```
+```html
 <section id="contact" class="section contact">
 
   <p class="section-label">CONTACT</p>
@@ -381,7 +403,7 @@ CONTACTには、サイトを見た人が連絡できるように メールへの
 
 「</main>」のあと、 「</body>」の前に次のコードを追加してください。
 
-```
+```html
 <footer class="footer">
   <p>© 2026 mio portfolio</p>
 </footer>
@@ -393,7 +415,7 @@ Footerは、Webサイトの一番下に表示される部分です。 今回は�
 
 <p>ここまでのコードをまとめると、次のようになります。途中で追加する位置がわからなくなった場合は、下のコード全体で <code>index.html</code> の内容を置き換えてください。</p>
 
-```
+```html
 <!DOCTYPE html>
 <html lang="ja">
 
@@ -563,6 +585,8 @@ ChromeやSafariなどのブラウザで、 作成したWebページが表示さ�
   </p>
 </div>
 
+編集後は保存してからブラウザを再読み込みします。別のファイルを開いていないか、ブラウザのアドレス欄も確認しましょう。
+
 ### 表示とリンクを確認する
 
 ブラウザでページを開いたら、 次の内容が表示されているか確認してみましょう。
@@ -599,7 +623,7 @@ HTMLだけでもWebページとして表示できますが、 この段階では
 
 WORKをカードとして横に並べたり、 Heroに背景色を付けたり、 ポートフォリオサイトのデザインを整えていきましょう。スマートフォン向けの調整は、その3のレスポンシブ編で行います。
 
-<p><a href="css-website-howto.html">次の記事｜CSSでデザインを整える →</a></p>
+次のSTEP 04へ進むときは、今回のindex.htmlと空のstyle.cssをそのまま残しておきましょう。記事末尾のシリーズナビゲーションから進めます。
 
 ## 自分で作るのが難しいときは {#portfolio-template}
 
@@ -608,6 +632,8 @@ WORKをカードとして横に並べたり、 Heroに背景色を付けたり�
 「自分のサイトはほしいけれど、どこから作ればいいかわからない」 「デザインを一から考えるのが難しい」という場合は、 ポートフォリオ用のテンプレートを使う方法もあります。
 
 テンプレートを使えば、あらかじめ用意されたページをもとに、 プロフィールや作品、文章、画像などを自分の内容に変更しながら サイトを作ることができます。
+
+まずは[無料版テンプレート](https://shizuki-studio.booth.pm/items/9321645)でファイルの編集を試すこともできます。
 
 ### テンプレートを使って、自分のサイトを作る
 
