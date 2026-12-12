@@ -3,6 +3,11 @@ title: "ここに記事タイトル"
 title_html: "ここに記事タイトル"
 slug: "new-article"
 category: "WEB"
+# シリーズ記事の場合のみ設定（単独記事は空欄のまま）
+series: ""
+series_title: ""
+series_step: 0
+series_label: ""
 date: "2026-10-05"
 publish_at: "2026-10-12T09:00:00+09:00"
 draft: true

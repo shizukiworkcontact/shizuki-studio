@@ -16,28 +16,7 @@
 <link href="../style.css" rel="stylesheet"/>
 <link href="../images/favicon.png" rel="icon" type="image/png"/>
 <link href="https://shizuki-studio.netlify.app/articles/" rel="canonical"/>
-<style>
-/* Keep the hero, series headings and cards on the same content grid. */
-.articles-page .articles-hero { padding-bottom: 36px; }
-.articles-page .series-intro, .articles-page .series-resources,
-.articles-page .articles-list { width: 80%; max-width: 1100px; margin: 0 auto; padding: 0; box-sizing: border-box; }
-.articles-page .articles-hero { width: 80%; max-width: 1100px; margin: 0 auto; padding-left: 0; padding-right: 0; box-sizing: border-box; }
-.articles-page .series-intro { margin-bottom: 24px; }
-.articles-page .series-intro .articles-label { margin-bottom: 12px; }
-.articles-page .articles-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding-bottom: 36px; }
-.articles-page .articles-list .article-card { width: 100%; max-width: none; margin: 0; box-sizing: border-box; min-width: 0; }
-.articles-page .article-card h2 { overflow-wrap: anywhere; text-wrap: pretty; }
-.articles-page .series-resources { padding-bottom: 64px; }
-@media (max-width: 700px) {
-  .articles-page .articles-hero, .articles-page .series-intro, .articles-page .series-resources, .articles-page .articles-list { width: 88%; }
-  .articles-page .articles-list .article-card { padding: 24px 20px; }
-  .articles-page .articles-hero { padding-bottom: 28px; }
-}
-.series-intro h2, .series-resources h2 { font-size: clamp(1.25rem, 3vw, 1.75rem); margin: .5rem 0; }
-.series-intro p, .series-resources p { line-height: 1.8; }
-.series-resource-links { display: flex; flex-wrap: wrap; gap: 1rem; }
-.series-resource-links a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
-</style></head>
+</head>
 <body>
 <!-- HEADER -->
 <header class="header">
@@ -68,7 +47,8 @@
         shizuki-studioの制作にまつわる情報をまとめています。
       </p>
 </section>
-<section aria-labelledby="portfolio-series-title" class="series-intro"><p class="articles-label">WEB DESIGN SERIES · 全7記事</p><h2 id="portfolio-series-title">はじめてのポートフォリオサイト制作</h2><p>サイトの企画からHTML・CSS、スマートフォン対応、公開まで。初めての方はSTEP 01から順番に読み進めてみてください。</p></section><section aria-labelledby="portfolio-series-title" class="articles-list">{{ARTICLE_CARDS}}</section>{{OTHER_ARTICLES}}<section aria-labelledby="series-resources-title" class="series-resources"><h2 id="series-resources-title">テンプレートから始めたい方へ</h2><p>HTML・CSSのポートフォリオサイトテンプレートも用意しています。</p><div class="series-resource-links"><a href="https://shizuki-studio.booth.pm/items/9321645">無料版テンプレートを見る →</a><a href="https://shizuki-studio.booth.pm/items/8751640">制作・公開ガイド付き有料版を見る →</a></div></section>
+<div class="article-library">{{ARTICLE_LIBRARY}}</div>
+<section aria-labelledby="series-resources-title" class="series-resources"><h2 id="series-resources-title">テンプレートから始めたい方へ</h2><p>HTML・CSSのポートフォリオサイトテンプレートも用意しています。</p><div class="series-resource-links"><a href="https://shizuki-studio.booth.pm/items/9321645">無料版テンプレートを見る →</a><a href="https://shizuki-studio.booth.pm/items/8751640">制作・公開ガイド付き有料版を見る →</a></div></section>
 </main>
 <!-- FOOTER -->
 <footer class="footer">
@@ -95,6 +75,13 @@
       if (!isLocal && publishDate > now) {
         item.style.display = "none";
       }
+    });
+    document.querySelectorAll('.library-series').forEach(section => {
+      const rows = [...section.querySelectorAll('[data-publish]')];
+      const visible = rows.filter(row => row.style.display !== 'none');
+      if (!visible.length) section.hidden = true;
+      const count = section.querySelector('.library-count');
+      if (count) count.textContent = `全${visible.length}記事`;
     });
   </script>
 </body>
