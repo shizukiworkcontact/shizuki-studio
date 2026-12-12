@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>個人で活動する人のためのポートフォリオサイトの作り方 | shizuki-studio</title>
-<meta name="description" content="個人で活動するクリエイター向けに、ポートフォリオサイトの作り方を初心者にもわかりやすく解説。載せる内容や構成、実績が少ない場合の考え方、HTML・CSSでの制作、スマホ対応、公開まで紹介します。">
-<meta property="og:title" content="個人で活動する人のためのポートフォリオサイトの作り方 | shizuki-studio">
+<title>ポートフォリオサイトの作り方｜初心者向けに構成・制作・無料公開まで解説 | shizuki-studio</title>
+<meta name="description" content="個人で活動する方に向けて、ポートフォリオサイトの作り方を初心者にもわかりやすく解説。掲載内容や構成例、HTML・CSSでの制作、スマホ対応、無料公開の流れを紹介します。">
+<meta property="og:title" content="ポートフォリオサイトの作り方｜初心者向けに構成・制作・無料公開まで解説 | shizuki-studio">
 <meta property="og:description" content="個人で活動する人向けに、ポートフォリオサイトの目的・内容・構成からHTML・CSSでの制作、スマホ対応、公開までをまとめて紹介します。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://shizuki-studio.netlify.app/articles/portfolio-site-howto.html">
@@ -36,25 +36,17 @@
 <header class="article-header">
 <div class="article-meta"><span>WEB</span><time datetime="2026-09-13">2026.09.13</time></div>
 <h1>個人で活動する人のためのポートフォリオサイトの作り方</h1>
-<p class="article-lead">作品や活動をひとつの場所にまとめられるポートフォリオサイト。何のために作るのか、何を載せるのかという考え方から、制作・確認・公開までを初心者向けに順番に紹介します。</p>
+<p class="article-lead">作品や活動をひとつの場所にまとめたい方へ。ポートフォリオサイトに載せる内容や構成例、HTML・CSSでの制作、無料公開の流れを初心者向けに紹介します。</p>
 <div class="article-summary"><p class="article-summary-title">この記事でわかること</p><ul><li><a href="#what-is-portfolio">1. ポートフォリオサイトとは？</a></li><li><a href="#why-portfolio">2. 個人で活動する人にポートフォリオサイトは必要？</a></li><li><a href="#sns-and-site">3. SNSだけではなく自分のサイトを持つメリット</a></li><li><a href="#purpose">4. 何のために作るのかを最初に決める</a></li><li><a href="#portfolio-content">5. ポートフォリオサイトに載せたい内容</a></li><li><a href="#few-works">6. 実績が少ないときはどうする？</a></li><li><a href="#site-structure">7. 1ページ？複数ページ？構成の決め方</a></li><li><a href="#structure-example">8. 実際のポートフォリオサイト構成例</a></li><li><a href="#preparation">9. 作り始める前に用意するもの</a></li><li><a href="#making-steps">10. STEP1｜HTMLでページを作る</a></li><li><a href="#css-step">11. STEP2｜CSSでデザインする</a></li><li><a href="#responsive-step">12. STEP3｜スマートフォンに対応する</a></li><li><a href="#check-step">13. STEP4｜公開前に確認する</a></li><li><a href="#publish-step">14. STEP5｜GitHub・Netlifyで公開する</a></li><li><a href="#after-publish">15. 公開したら終わりではなく、少しずつ育てる</a></li><li><a href="#template">16. テンプレートでポートフォリオサイトを作る</a></li><li><a href="#summary">17. まとめ</a></li></ul></div>
 </header>
 <div class="article-body">
-<p>個人で作品を作ったり、サービスや商品を販売したりしていると、「自分の活動をひとつにまとめられる場所がほしい」と感じることがあります。</p>
+<p>作品や活動をSNSで発信しているけれど、自分の活動をひとつにまとめられる場所がほしい。そんなときに役立つのが、ポートフォリオサイトです。</p>
 
-<p>SNSには日々の活動、ショップには商品、ブログには記事。活動の幅が広がるほど、自分が何をしている人なのかを、ひとつの場所で伝えるのは意外と難しくなっていきます。</p>
+<p>「何を載せればいい？」「HTMLやCSSの知識がなくても作れる？」「お金をかけずに公開できる？」と悩んでいる方もいるかもしれません。</p>
 
-<p>そんなときに役立つのが、<strong>自分の作品や活動をまとめたポートフォリオサイト</strong>です。</p>
+<p>この記事では、個人で創作や商品販売、サービス提供などを行う方に向けて、ポートフォリオサイトの構成や作り方、無料で公開する方法まで、初心者にもわかりやすく紹介します。</p>
 
-<p>ポートフォリオというと、デザイナーや就職・転職活動をする人が実績を見せるためのもの、というイメージがあるかもしれません。</p>
-
-<p>ポートフォリオは、個人で創作や発信、商品販売などをしている人にとっても、自分の活動を知ってもらうための「入口」として活用できます。</p>
-
-<p>ただ、初めて作ろうとすると、「何を載せればいい？」「HTMLやCSSが分からなくても作れる？」「作ったサイトはどうやって公開するの？」など、分からないこともたくさん出てきます。</p>
-
-<p>この記事では、<strong>何のためにポートフォリオサイトを作るのか、何を載せるのかという準備から、HTML・CSSを使った制作、スマートフォン対応、公開前の確認、そして実際にWeb上へ公開するところまで</strong>、初心者向けに順番に紹介します。</p>
-
-<p>最初から完璧なサイトを作る必要はありません。まずは小さなポートフォリオサイトをひとつ完成させて、そこから自分の活動と一緒に少しずつ育てていきましょう。</p>
+<p>最初から完璧なサイトを作る必要はありません。まずは小さなサイトをひとつ完成させて、活動と一緒に少しずつ育てていきましょう。</p>
 
 <h2 id="what-is-portfolio">1. ポートフォリオサイトとは？</h2>
 
@@ -297,15 +289,39 @@ Instagram</code></pre>
 
 <p>デザインや機能を増やす前に、まずこの基本的な情報が伝わる状態を作ることが大切です。</p>
 
-<div class="related-article">
-<a class="related-article-card" href="../demos/portfolio/index.html" target="_blank" rel="noopener noreferrer">
-<span class="related-article-label">LIVE DEMO</span>
-<strong>ポートフォリオサイトの完成例</strong>
-<img src="../images/portfolio-demo-preview.png" alt="ポートフォリオサイト完成例のトップ画面" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;margin:12px 0;">
-<span class="related-article-description">shizuki-studioのポートフォリオサイトテンプレートのサンプルです。実際のデザインやページ構成をブラウザで確認できます。</span>
-<span class="related-article-link">デモサイトを見る ↗（別タブで開きます）</span>
-</a>
+<h3>ポートフォリオサイトの作り方を選ぶ</h3>
+
+<p>サイトを作る方法は、HTML・CSSでの自作だけではありません。予算や制作に使える時間、どこまで自分で編集したいかに合わせて選びましょう。</p>
+
+<table>
+<thead><tr><th>作り方</th><th>難易度の目安</th><th>特徴</th></tr></thead>
+<tbody>
+<tr><td>ノーコードサービス</td><td>低め</td><td>画面上で編集できる。自由度や費用はサービスによる。</td></tr>
+<tr><td>HTMLテンプレート</td><td>低〜中</td><td>完成済みの構成を使い、コードを編集できる。</td></tr>
+<tr><td>HTML・CSSで自作</td><td>中〜高</td><td>構成やデザインを自由に決められる。</td></tr>
+<tr><td>制作を依頼する</td><td>低め</td><td>制作を任せられるが、依頼費用が必要。</td></tr>
+</tbody>
+</table>
+
+<p>この記事では、HTML・CSSを使って自分で制作する流れを紹介します。完成済みのコードから始めたい方は、&lt;a href=&quot;#template&quot;&gt;テンプレートを使う方法&lt;/a&gt;も参考にしてください。</p>
+
+<h3>実際の完成例を見てみる</h3>
+
+<p>shizuki-studioのポートフォリオサイトテンプレートを使ったデモサイトです。TOPから作品紹介、プロフィール、お問い合わせまでの流れを、実際のWebページで確認できます。</p>
+
+<div class="product-showcase">
+<div class="product-showcase-image">
+<a href="/demos/portfolio/index.html" target="_blank" rel="noopener noreferrer"><img alt="ポートフォリオサイトテンプレートの完成イメージ（クリックでデモサイトを開く）" loading="lazy" src="../images/portfolio-template.png"/></a>
 </div>
+<div class="product-showcase-content">
+<span class="product-showcase-label">shizuki-studio | LIVE DEMO</span>
+<h3>ポートフォリオサイトの完成例</h3>
+<p>実際にページをスクロールしながら、作品の見せ方やページ全体の構成を確認してみましょう。スマートフォンからもご覧いただけます。</p>
+<a class="product-showcase-button" href="/demos/portfolio/index.html" target="_blank" rel="noopener noreferrer">デモサイトを見る →</a>
+</div>
+</div>
+
+<p>完成例を参考に自分のサイトを作りたい方は、&lt;a href=&quot;#template&quot;&gt;テンプレートの紹介&lt;/a&gt;もご覧ください。</p>
 
 <h2 id="preparation">9. 作り始める前に用意するもの</h2>
 
@@ -476,7 +492,7 @@ section {
 
 <p>HTMLとCSSで作ったシンプルなWebサイトなら、<strong>GitHubとNetlify</strong>を使って公開する方法があります。</p>
 
-<p>無料プランには利用条件や上限があります。公開前に各サービスの最新の利用条件を確認しましょう。</p>
+<p>無料プランには利用条件や上限があります。独自ドメインの取得などには別途費用がかかる場合もあります。公開前に各サービスの公式サイトで最新の料金・利用条件を確認しましょう。</p>
 
 <p>大まかな流れは次の通りです。</p>
 
@@ -547,7 +563,11 @@ section {
 
 <p>自分の目的や経験に合った方法を選びながら、ポートフォリオサイトを形にしていきましょう。</p>
 
-<p>まず試してみたい方は無料版を、制作・公開ガイドや3色のデザインを使いたい方は有料版をご覧ください。</p>
+<h3>無料版と有料版の選び方</h3>
+
+<ul><li><strong>無料版（0円）</strong>：まずテンプレートを試して、編集方法や使い心地を確認したい方へ。PDFガイド付きです。</li><li><strong>有料版（1,000円）</strong>：3色のデザインから選びたい方や、制作・公開ガイドを参考にサイトを整えたい方へ。</li></ul>
+
+<p>まずは&lt;a href=&quot;https://shizuki-studio.booth.pm/items/9321645&quot;&gt;無料テンプレート&lt;/a&gt;から始めてみても構いません。収録内容や利用条件は、それぞれの商品ページでご確認ください。</p>
 
 <div class="product-showcase">
 <div class="product-showcase-image">
@@ -593,9 +613,11 @@ section {
 
 <div class="related-article">
 <a class="related-article-card" href="portfolio-site-content.html">
-<span class="related-article-label">次に読む</span>
+<span class="related-article-label">あわせて読みたい</span>
 <strong>ポートフォリオサイトには何を載せる？個人クリエイター向け構成例</strong>
-<span class="related-article-description">プロフィールや作品紹介、お問い合わせなど、ポートフォリオサイトに必要な内容とページ構成を具体例とともに解説します。</span>
+<span class="related-article-description">
+      プロフィールや作品紹介、お問い合わせなど、ポートフォリオサイトに必要な内容とページ構成を具体例とともに解説します。
+    </span>
 <span class="related-article-link">記事を読む →</span>
 </a>
 </div>
